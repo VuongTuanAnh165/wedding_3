@@ -78,6 +78,12 @@ onUnmounted(() => {
 }
 
 .modal-card {
+  --color-bg: #fbf9f6;
+  --color-primary: #705628;
+  --color-accent-gold: #c29d59;
+  --color-text-main: #3d372e;
+  --color-text-muted: #857867;
+  --color-border: #e6ded3;
   position: relative;
   width: 100%;
   max-width: 420px;

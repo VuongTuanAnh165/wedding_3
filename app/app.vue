@@ -771,6 +771,15 @@
                                         :disabled="isSubmittingWish"></button>
                                 </form>
                             </div>
+                            <div id="BUTTON3" class="ladi-element ladi-animation-hidden" role="button" tabindex="0"
+                                @click="openGiftModal">
+                                <div class="ladi-button ladi-transition">
+                                    <div class="ladi-button-background"></div>
+                                    <div id="BUTTON_TEXT3" class="ladi-element ladi-button-headline">
+                                        <p class="ladi-headline ladi-transition">GỬI QUÀ MỪNG CƯỚI</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -953,6 +962,13 @@
         <div id="backdrop-popup" class="backdrop-popup"></div>
         <div id="backdrop-dropbox" class="backdrop-dropbox"></div>
         <div id="lightbox-screen" class="lightbox-screen"></div>
+
+        <!-- Gift Modal (QR Mừng Cưới) -->
+        <GiftModal
+            v-model="showGiftModal"
+            :accounts="giftAccounts"
+            :initial-index="giftModalInitialIndex"
+        />
     </div>
 </template>
 
@@ -960,9 +976,24 @@
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, useHead } from '#imports'
 import { weddingShared, weddingSides, resolveWeddingSide, formatInvitationLead, type WeddingSide } from '~/data/wedding.config'
+import GiftModal from '~/components/modals/GiftModal.vue'
 
 const route = useRoute()
 const router = useRouter()
+
+// Hộp mừng cưới (QR Modal)
+const showGiftModal = ref(false)
+const giftModalInitialIndex = ref(0)
+
+const openGiftModal = () => {
+    giftModalInitialIndex.value = currentSide.value === 'gai' ? 1 : 0
+    showGiftModal.value = true
+}
+
+const giftAccounts = computed(() => [
+    weddingSides.trai.banking,
+    weddingSides.gai.banking
+])
 
 // 1. Phân biệt Nhà trai / Nhà gái từ param URL (?side=trai | ?side=gai)
 // Hỗ trợ cả các biến thể như ?nha=trai|gai, ?side=nhagai|nhatrai, ?t=...
@@ -1549,6 +1580,16 @@ const initPopupsAndActions = () => {
         btn2.addEventListener('click', (e) => {
             e.preventDefault()
             submitWishForm()
+        })
+    }
+
+    // Nút GỬI QUÀ MỪNG CƯỚI (BUTTON3) mở GiftModal
+    const btn3 = document.getElementById('BUTTON3')
+    if (btn3) {
+        btn3.style.cursor = 'pointer'
+        btn3.addEventListener('click', (e) => {
+            e.preventDefault()
+            openGiftModal()
         })
     }
 
@@ -2396,13 +2437,13 @@ onUnmounted(() => {
     height: 1327px !important;
 }
 
-/* Thu gọn khoảng cách SECTION8 sau khi bỏ nút GỬI QUÀ MỪNG CƯỚI */
+/* Khoảng cách SECTION8 hiển thị vừa vặn nút GỬI QUÀ MỪNG CƯỚI */
 :deep(#GROUP70) {
-    height: 315px !important;
+    height: 365px !important;
 }
 
 :deep(#SECTION8) {
-    height: 520px !important;
+    height: 575px !important;
 }
 
 /* SECTION11 tự động co giãn vừa vặn theo nội dung: ít thì ôm gọn, nhiều thì mở rộng tối đa 440px */
@@ -2838,16 +2879,26 @@ onUnmounted(() => {
     pointer-events: none;
 }
 
-:deep(#BUTTON2) {
+:deep(#BUTTON2),
+:deep(#BUTTON3) {
     z-index: 99 !important;
 }
 
 :deep(#BUTTON2),
 :deep(#BUTTON2 .ladi-button),
 :deep(#BUTTON2 #BUTTON_TEXT2),
-:deep(#BUTTON2 .ladi-headline) {
+:deep(#BUTTON2 .ladi-headline),
+:deep(#BUTTON3),
+:deep(#BUTTON3 .ladi-button),
+:deep(#BUTTON3 #BUTTON_TEXT3),
+:deep(#BUTTON3 .ladi-headline) {
     cursor: pointer !important;
     pointer-events: auto !important;
     user-select: none;
+}
+
+:deep(#BUTTON3 .ladi-button:hover) {
+    filter: brightness(1.08);
+    box-shadow: 0 4px 15px rgba(162, 149, 120, 0.4);
 }
 </style>
