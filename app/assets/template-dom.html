@@ -1,0 +1,1570 @@
+<div id="music-toggle" role="button" aria-label="Bật/tắt nhạc" title="Tắt nhạc" aria-pressed="true" class="playing">
+    <!-- SOUND ON (waves) -->
+    <svg id="icon-on" viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" style="display: block;">
+        <polygon points="3 9 7 9 11 5 11 19 7 15 3 15"></polygon>
+        <path d="M14 9.5a3 3 0 0 1 0 5"></path>
+        <path d="M16.5 7a6 6 0 0 1 0 10"></path>
+    </svg>
+    <!-- SOUND OFF (muted) -->
+    <svg id="icon-off" viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" style="display: none;">
+        <polygon points="3 9 7 9 11 5 11 19 7 15 3 15"></polygon>
+        <line x1="16" y1="8" x2="21" y2="13"></line>
+        <line x1="21" y1="8" x2="16" y2="13"></line>
+    </svg>
+</div>
+
+<script>
+    const musicList = [
+        "https://camcui.vn/bai157.mp3"
+    ];
+
+    let index = 0;
+    let audio = new Audio(musicList[index]);
+    audio.loop = false;
+
+    let musicStarted = false;
+    let isPlaying = false;
+
+    const toggleBtn = document.getElementById("music-toggle");
+    const iconOn = document.getElementById("icon-on");
+    const iconOff = document.getElementById("icon-off");
+
+    function updateIcon() {
+        if (isPlaying) {
+            iconOn.style.display = "block";
+            iconOff.style.display = "none";
+            toggleBtn.classList.add("playing");
+            toggleBtn.setAttribute("aria-pressed", "true");
+            toggleBtn.setAttribute("title", "Tắt nhạc");
+        } else {
+            iconOn.style.display = "none";
+            iconOff.style.display = "block";
+            toggleBtn.classList.remove("playing");
+            toggleBtn.setAttribute("aria-pressed", "false");
+            toggleBtn.setAttribute("title", "Bật nhạc");
+        }
+    }
+
+    function safePlay() {
+        return audio.play().then(() => {
+            musicStarted = true;
+            isPlaying = true;
+            updateIcon();
+        }).catch(err => {
+            console.debug("Audio play blocked or failed:", err);
+            throw err;
+        });
+    }
+
+    function pauseMusic() {
+        audio.pause();
+        isPlaying = false;
+        updateIcon();
+    }
+
+    audio.addEventListener("ended", function () {
+        index = (index + 1) % musicList.length;
+        audio.src = musicList[index];
+        audio.play().then(() => {
+            isPlaying = true;
+            updateIcon();
+        }).catch(() => {
+            isPlaying = false;
+            updateIcon();
+        });
+    });
+
+    // -------------------
+    // Start music on first gesture (iOS + Desktop)
+    // -------------------
+    function startMusicOnFirstGesture() {
+        if (musicStarted) return;
+        safePlay().catch(() => { });
+    }
+
+    // iOS
+    document.addEventListener("touchstart", startMusicOnFirstGesture, { once: true, passive: true });
+    // Desktop
+    document.addEventListener("mousedown", startMusicOnFirstGesture, { once: true });
+    document.addEventListener("wheel", startMusicOnFirstGesture, { once: true });
+
+    // -------------------
+    // Toggle button
+    // -------------------
+    toggleBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+
+        if (!musicStarted) {
+            safePlay().catch(() => { isPlaying = false; updateIcon(); });
+            return;
+        }
+
+        if (isPlaying) {
+            pauseMusic();
+        } else {
+            safePlay().catch(() => { isPlaying = false; updateIcon(); });
+        }
+    });
+
+    isPlaying = false;
+    updateIcon();
+
+    toggleBtn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleBtn.click();
+        }
+    });
+</script>
+
+<div class="ladi-wraper">
+    <div id="SECTION1" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="GROUP40" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="BOX1" class="ladi-element">
+                        <div class="ladi-box ladi-transition"></div>
+                    </div>
+                    <div id="BOX2" class="ladi-element">
+                        <div class="ladi-box ladi-transition"></div>
+                    </div>
+                    <div id="HEADLINE3" class="ladi-element ladi-animation">
+                        <p class="ladi-headline ladi-transition">NGÀY CHUNG ĐÔI<br></p>
+                    </div>
+                    <div id="HEADLINE4" class="ladi-element ladi-animation">
+                        <p class="ladi-headline ladi-transition">Thành&nbsp; &amp;Trang</p>
+                    </div>
+                    <div id="HEADLINE5" class="ladi-element ladi-animation">
+                        <p class="ladi-headline ladi-transition">26.12.2025<br></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION2" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="GROUP79" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="IMAGE2" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE4" class="ladi-element">
+                        <div class="ladi-image ladi-transition">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="GROUP6" class="ladi-element ladi-animation">
+                        <div class="ladi-group">
+                            <div id="IMAGE11" class="ladi-element">
+                                <div class="ladi-image">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                            <div id="HEADLINE7" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">You’re invited to the
+                                    wedding of<br></p>
+                            </div>
+                            <div id="HEADLINE9" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">Thu Trang<br></p>
+                            </div>
+                            <div id="HEADLINE10" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">&amp;<br></p>
+                            </div>
+                            <div id="HEADLINE11" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">is happening in<br></p>
+                            </div>
+                            <div id="GROUP5" class="ladi-element">
+                                <div class="ladi-group">
+                                    <div id="GROUP42" class="ladi-element">
+                                        <div class="ladi-group">
+                                            <div id="COUNTDOWN2" class="ladi-element" data-type="endtime"
+                                                data-endtime="1766250000000" data-date-start="0"
+                                                data-date-end="1766250000000" data-end="true">
+                                                <div class="ladi-countdown">
+                                                    <div id="COUNTDOWN_ITEM5" class="ladi-element" data-item-type="day">
+                                                        <div class="ladi-countdown-background"></div>
+                                                        <div class="ladi-countdown-text"><span>00</span></div>
+                                                    </div>
+                                                    <div id="COUNTDOWN_ITEM6" class="ladi-element"
+                                                        data-item-type="hour">
+                                                        <div class="ladi-countdown-background"></div>
+                                                        <div class="ladi-countdown-text"><span>00</span></div>
+                                                    </div>
+                                                    <div id="COUNTDOWN_ITEM7" class="ladi-element"
+                                                        data-item-type="minute">
+                                                        <div class="ladi-countdown-background"></div>
+                                                        <div class="ladi-countdown-text"><span>00</span></div>
+                                                    </div>
+                                                    <div id="COUNTDOWN_ITEM8" class="ladi-element"
+                                                        data-item-type="seconds">
+                                                        <div class="ladi-countdown-background"></div>
+                                                        <div class="ladi-countdown-text"><span>00</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="HEADLINE12" class="ladi-element">
+                                                <h3 class="ladi-headline ladi-transition">:<br></h3>
+                                            </div>
+                                            <div id="HEADLINE13" class="ladi-element">
+                                                <h3 class="ladi-headline ladi-transition">:<br></h3>
+                                            </div>
+                                            <div id="HEADLINE14" class="ladi-element">
+                                                <h3 class="ladi-headline ladi-transition">:<br></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="HEADLINE15" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">Ngày<br></p>
+                            </div>
+                            <div id="HEADLINE16" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">Giờ<br></p>
+                            </div>
+                            <div id="HEADLINE17" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">Phút<br></p>
+                            </div>
+                            <div id="HEADLINE18" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">Giây<br></p>
+                            </div>
+                            <div id="HEADLINE8" class="ladi-element ladi-animation">
+                                <p class="ladi-headline ladi-transition">Xuân Thành<br></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="IMAGE13" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE8" class="ladi-element">
+                        <div class="ladi-image ladi-transition">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE14" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE15" class="ladi-element ladi-animation">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="GROUP7" class="ladi-element ladi-animation">
+                        <div class="ladi-group">
+                            <div id="IMAGE16" class="ladi-element">
+                                <div class="ladi-image">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                            <div id="BOX5" class="ladi-element">
+                                <div class="ladi-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="IMAGE17" class="ladi-element ladi-animation">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE18" class="ladi-element ladi-animation">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION3" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="BOX6" class="ladi-element">
+                <div class="ladi-box ladi-transition"></div>
+            </div>
+            <div id="BOX7" class="ladi-element">
+                <div class="ladi-box ladi-transition"></div>
+            </div>
+            <div id="HEADLINE19" class="ladi-element ladi-animation">
+                <p class="ladi-headline ladi-transition">Se duyên<br></p>
+            </div>
+            <div id="HEADLINE20" class="ladi-element ladi-animation">
+                <p class="ladi-headline ladi-transition">Chung đôi trọn đời<br></p>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION4" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="GROUP8" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="IMAGE22" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE19" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE21" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="GROUP10" class="ladi-element ladi-animation-hidden">
+                <div class="ladi-group">
+                    <div id="HEADLINE22" class="ladi-element">
+                        <p class="ladi-headline ladi-transition">nhà gái<br></p>
+                    </div>
+                    <div id="HEADLINE23" class="ladi-element">
+                        <p class="ladi-headline ladi-transition">Ông Dương Xuân Thu<br>Bà Vũ Thị Loan<br></p>
+                    </div>
+                </div>
+            </div>
+            <div id="GROUP11" class="ladi-element ladi-animation-hidden">
+                <div class="ladi-group">
+                    <div id="HEADLINE24" class="ladi-element">
+                        <p class="ladi-headline ladi-transition">nhà trai<br></p>
+                    </div>
+                    <div id="HEADLINE25" class="ladi-element">
+                        <p class="ladi-headline ladi-transition">Ông Vũ Đức Khải<br>Bà Hoàng Thị Phương<br></p>
+                    </div>
+                </div>
+            </div>
+            <div data-action="true" id="GROUP80" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="HEADLINE29" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">tư gia nhà trai</p>
+                    </div>
+                    <div id="HEADLINE30" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">Thôn 16, xã Bảo Lâm 3, tỉnh Lâm Đồng</p>
+                    </div><a href="https://maps.app.goo.gl/C6N8Xn16NmcXgoHN9" target="_blank" id="GROUP34"
+                        class="ladi-element ladi-animation-hidden"
+                        data-replace-href="https://maps.app.goo.gl/C6N8Xn16NmcXgoHN9">
+                        <div class="ladi-group">
+                            <div id="IMAGE47" class="ladi-element">
+                                <div class="ladi-image">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                            <div id="HEADLINE145" class="ladi-element">
+                                <p class="ladi-headline">chỉ đường<br></p>
+                            </div>
+                        </div>
+                    </a>
+                    <div id="HEADLINE21" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">Kính mời tham dự tiệc chung vui
+                            của gia đình chúng tôi<br></p>
+                    </div>
+                    <div id="GROUP66" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="HEADLINE26" class="ladi-element ladi-animation-hidden">
+                                <p class="ladi-headline ladi-transition">Thu Trang<br></p>
+                            </div>
+                            <div id="HEADLINE27" class="ladi-element ladi-animation-hidden">
+                                <p class="ladi-headline ladi-transition">Xuân Thành</p>
+                            </div>
+                            <div id="HEADLINE28" class="ladi-element ladi-animation-hidden">
+                                <p class="ladi-headline ladi-transition">&amp;<br></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="HEADLINE32" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">Tổ chức tại</p>
+                    </div>
+                    <div id="GROUP14" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="HEADLINE33" class="ladi-element ladi-animation-hidden">
+                                <p class="ladi-headline ladi-transition">21</p>
+                            </div>
+                            <div id="GROUP15" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-group">
+                                    <div id="LINE1" class="ladi-element">
+                                        <div class="ladi-line">
+                                            <div class="ladi-line-container"></div>
+                                        </div>
+                                    </div>
+                                    <div id="HEADLINE34" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">tháng 12<br></p>
+                                    </div>
+                                    <div id="LINE2" class="ladi-element">
+                                        <div class="ladi-line">
+                                            <div class="ladi-line-container"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="GROUP16" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-group">
+                                    <div id="LINE3" class="ladi-element">
+                                        <div class="ladi-line">
+                                            <div class="ladi-line-container"></div>
+                                        </div>
+                                    </div>
+                                    <div id="HEADLINE35" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">năm 2025<br></p>
+                                    </div>
+                                    <div id="LINE4" class="ladi-element">
+                                        <div class="ladi-line">
+                                            <div class="ladi-line-container"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="HEADLINE36" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">11:30, chủ nhật</p>
+                    </div>
+                    <div id="HEADLINE37" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">( Tức ngày 2 tháng 11 năm Ất Tỵ)<br></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION5" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="BOX8" class="ladi-element">
+                <div class="ladi-box ladi-transition"></div>
+            </div>
+            <div id="GROUP51" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="GROUP73" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="GROUP24" class="ladi-element">
+                                <div class="ladi-group">
+                                    <div id="GROUP25" class="ladi-element">
+                                        <div class="ladi-group">
+                                            <div id="BOX27" class="ladi-element ladi-animation-hidden">
+                                                <div class="ladi-box ladi-transition"></div>
+                                            </div>
+                                            <div id="BOX28" class="ladi-element ladi-animation-hidden">
+                                                <div class="ladi-box ladi-transition"></div>
+                                            </div>
+                                            <div id="BOX29" class="ladi-element ladi-animation-hidden">
+                                                <div class="ladi-box ladi-transition"></div>
+                                            </div>
+                                            <div id="BOX30" class="ladi-element ladi-animation-hidden">
+                                                <div class="ladi-box ladi-transition"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="BOX31" class="ladi-element ladi-animation-hidden">
+                                        <div class="ladi-box ladi-transition"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="GROUP35" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-group">
+                                    <div id="HEADLINE135" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">Dress code<br></p>
+                                    </div>
+                                    <div id="LINE11" class="ladi-element">
+                                        <div class="ladi-line">
+                                            <div class="ladi-line-container"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="GROUP36" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-group">
+                            <div id="HEADLINE38" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">Timeline<br></p>
+                            </div>
+                            <div id="LINE10" class="ladi-element">
+                                <div class="ladi-line">
+                                    <div class="ladi-line-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="IMAGE48" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="HEADLINE146" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline">13:00<br>after party<br></p>
+                    </div>
+                    <div id="IMAGE24" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE25" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="HEADLINE39" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">11:30<br>Đón khách</p>
+                    </div>
+                    <div id="HEADLINE40" class="ladi-element ladi-animation-hidden">
+                        <p class="ladi-headline ladi-transition">12:00<br>khai tiệc</p>
+                    </div>
+                    <div id="LINE5" class="ladi-element">
+                        <div class="ladi-line">
+                            <div class="ladi-line-container"></div>
+                        </div>
+                    </div>
+                    <div id="BOX50" class="ladi-element">
+                        <div class="ladi-box ladi-transition"></div>
+                    </div>
+                    <div id="BOX9" class="ladi-element">
+                        <div class="ladi-box ladi-transition"></div>
+                    </div>
+                    <div id="BOX10" class="ladi-element">
+                        <div class="ladi-box ladi-transition"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION6" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="IMAGE26" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="IMAGE27" class="ladi-element ladi-animation-hidden">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="HEADLINE41" class="ladi-element ladi-animation-hidden">
+                <p class="ladi-headline ladi-transition">Từ hai người xa lạ, chúng mình dần trở thành một nửa của nhau
+                    qua những điều giản dị mỗi ngày. Giờ đây, khi hành trình mới sắp bắt đầu, chúng mình muốn có những
+                    người thân thương ở bên để cùng chia sẻ niềm vui này.<br>
+                </p>
+            </div>
+            <div id="IMAGE28" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="IMAGE29" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="HEADLINE42" class="ladi-element ladi-animation-hidden">
+                <p class="ladi-headline ladi-transition">Hôm nay là ngày chúng mình cùng nắm tay<br>&nbsp;bước vào
+                    hành trình mới
+                    hành trình<br>của yêu thương và sẻ chia.
+                    <br>
+                </p>
+            </div>
+            <div id="IMAGE30" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="GROUP43" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="HEADLINE81" class="ladi-element">
+                        <h3 class="ladi-headline ladi-transition">December<br></h3>
+                    </div>
+                    <div id="GROUP37" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="HEADLINE82" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">1<br></p>
+                            </div>
+                            <div id="HEADLINE83" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">3<br></p>
+                            </div>
+                            <div id="HEADLINE84" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">6<br></p>
+                            </div>
+                            <div id="HEADLINE85" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">7<br></p>
+                            </div>
+                            <div id="HEADLINE86" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">8<br></p>
+                            </div>
+                            <div id="HEADLINE87" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">10<br></p>
+                            </div>
+                            <div id="HEADLINE88" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">13<br></p>
+                            </div>
+                            <div id="HEADLINE89" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">14<br></p>
+                            </div>
+                            <div id="HEADLINE90" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">15<br></p>
+                            </div>
+                            <div id="GROUP69" class="ladi-element">
+                                <div class="ladi-group">
+                                    <div id="HEADLINE91" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">mon<br></p>
+                                    </div>
+                                    <div id="HEADLINE92" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">tue<br></p>
+                                    </div>
+                                    <div id="HEADLINE93" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">wed</p>
+                                    </div>
+                                    <div id="HEADLINE94" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">thur<br></p>
+                                    </div>
+                                    <div id="HEADLINE95" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">fri<br></p>
+                                    </div>
+                                    <div id="HEADLINE96" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">sat<br></p>
+                                    </div>
+                                    <div id="HEADLINE97" class="ladi-element">
+                                        <p class="ladi-headline ladi-transition">sun<br></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="HEADLINE98" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">24<br></p>
+                            </div>
+                            <div id="HEADLINE99" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">25<br></p>
+                            </div>
+                            <div id="HEADLINE100" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">26<br></p>
+                            </div>
+                            <div id="HEADLINE101" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">27<br></p>
+                            </div>
+                            <div id="HEADLINE102" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">28<br></p>
+                            </div>
+                            <div id="HEADLINE103" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">29<br></p>
+                            </div>
+                            <div id="HEADLINE104" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">30<br></p>
+                            </div>
+                            <div id="HEADLINE105" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">17<br></p>
+                            </div>
+                            <div id="HEADLINE106" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">18<br></p>
+                            </div>
+                            <div id="HEADLINE107" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">19<br></p>
+                            </div>
+                            <div id="HEADLINE108" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">20<br></p>
+                            </div>
+                            <div id="HEADLINE109" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">21<br></p>
+                            </div>
+                            <div id="HEADLINE110" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">22<br></p>
+                            </div>
+                            <div id="HEADLINE111" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">23<br></p>
+                            </div>
+                            <div id="HEADLINE112" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">16<br></p>
+                            </div>
+                            <div id="HEADLINE113" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">9<br></p>
+                            </div>
+                            <div id="HEADLINE114" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">11<br></p>
+                            </div>
+                            <div id="HEADLINE115" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">12<br></p>
+                            </div>
+                            <div id="HEADLINE116" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">4<br></p>
+                            </div>
+                            <div id="HEADLINE117" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">2<br></p>
+                            </div>
+                            <div id="HEADLINE118" class="ladi-element">
+                                <p class="ladi-headline ladi-transition">5<br></p>
+                            </div>
+                            <div id="IMAGE33" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-image">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="GROUP74" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="GROUP26" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="IMAGE45" class="ladi-element">
+                                <div class="ladi-image">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                            <div id="BOX32" class="ladi-element">
+                                <div class="ladi-box"></div>
+                            </div>
+                            <div id="IMAGE46" class="ladi-element">
+                                <div class="ladi-image">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                            <div id="BOX33" class="ladi-element">
+                                <div class="ladi-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="GROUP27" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-group">
+                            <div id="HEADLINE136" class="ladi-element">
+                                <p class="ladi-headline">Cô dâu</p>
+                            </div>
+                            <div id="HEADLINE137" class="ladi-element">
+                                <p class="ladi-headline">Thu Trang<br></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="GROUP28" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-group">
+                            <div id="HEADLINE138" class="ladi-element">
+                                <p class="ladi-headline">Chú rể</p>
+                            </div>
+                            <div id="HEADLINE139" class="ladi-element">
+                                <p class="ladi-headline">Xuân Thành<br></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION7" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="GROUP75" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="BOX14" class="ladi-element">
+                        <div class="ladi-box ladi-transition"></div>
+                    </div>
+                    <div id="GROUP31" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-group">
+                            <div id="HEADLINE140" class="ladi-element">
+                                <p class="ladi-headline">KHOẢNH KHẮC<br></p>
+                            </div>
+                            <div id="HEADLINE142" class="ladi-element">
+                                <p class="ladi-headline">của</p>
+                            </div>
+                            <div id="HEADLINE141" class="ladi-element">
+                                <p class="ladi-headline">YÊU THƯƠNG<br></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="BOX42" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-box"></div>
+                    </div>
+                    <div id="BOX43" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-box"></div>
+                    </div>
+                    <div id="BOX44" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-box"></div>
+                    </div>
+                    <div id="BOX45" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-box"></div>
+                    </div>
+                    <div id="GROUP68" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="BOX46" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-box"></div>
+                            </div>
+                            <div id="BOX47" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="GROUP67" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="BOX48" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-box"></div>
+                            </div>
+                            <div id="BOX49" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION8" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="IMAGE35" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="HEADLINE122" class="ladi-element ladi-animation-hidden">
+                <h3 class="ladi-headline ladi-transition">Hãy xác nhận sự có mặt của bạn để chúng mình<br>chuẩn bị
+                    đón tiếp một cách chu đáo nhất.<br>Trân trọng!&nbsp;<br></h3>
+            </div>
+            <div id="GROUP70" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="FORM2" is_auto_funnel="" data-config-id="68fefd387d9c4b005c27bfff"
+                        class="ladi-element ladi-animation-hidden">
+                        <form autocomplete="off" method="post" class="ladi-form">
+                            <div id="BUTTON2" class="ladi-element ladi-animation-hidden">
+                                <div class="ladi-button ladi-transition">
+                                    <div class="ladi-button-background"></div>
+                                    <div id="BUTTON_TEXT2" class="ladi-element ladi-button-headline">
+                                        <p class="ladi-headline ladi-transition">GỬI LỜI NHẮN &amp; xác nhận</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="FORM_ITEM2" class="ladi-element">
+                                <div class="ladi-form-item-container">
+                                    <div class="ladi-form-item-background"></div>
+                                    <div class="ladi-form-item"><input autocomplete="off" tabindex="1" name="name"
+                                            required="" class="ladi-form-control" type="text" placeholder="Tên của bạn"
+                                            value=""></div>
+                                </div>
+                            </div>
+                            <div id="FORM_ITEM3" class="ladi-element">
+                                <div class="ladi-form-item-container">
+                                    <div class="ladi-form-item-background"></div>
+                                    <div class="ladi-form-item"><textarea autocomplete="off" tabindex="4" name="message"
+                                            required="" class="ladi-form-control"
+                                            placeholder="Gửi lời nhắn đến cô dâu chú rể"></textarea></div>
+                                </div>
+                            </div>
+                            <div id="FORM_ITEM4" class="ladi-element">
+                                <div class="ladi-form-item-container">
+                                    <div class="ladi-form-item-background"></div>
+                                    <div class="ladi-form-item"><select tabindex="3" name="form_item7"
+                                            class="ladi-form-control ladi-form-control-select" data-selected="">
+                                            <option value="">Bạn sẽ đến chứ?</option>
+                                            <option value="Mình chắc chắn sẽ đến">Mình chắc chắn sẽ đến</option>
+                                            <option value="Xin lỗi mình bận rồi!">Xin lỗi mình bận rồi!</option>
+                                        </select></div>
+                                </div>
+                            </div>
+                            <div id="FORM_ITEM5" class="ladi-element">
+                                <div class="ladi-form-item-container">
+                                    <div class="ladi-form-item-background"></div>
+                                    <div class="ladi-form-item"><select tabindex="4" name="form_item8"
+                                            class="ladi-form-control ladi-form-control-select" data-selected="">
+                                            <option value="">Bạn tham dự cùng ai?</option>
+                                            <option value="1 người">1 người</option>
+                                            <option value="2 người">2 người</option>
+                                            <option value="3 người">3 người</option>
+                                            <option value="4 người">4 người</option>
+                                        </select></div>
+                                </div>
+                            </div>
+                            <div id="FORM_ITEM6" class="ladi-element">
+                                <div class="ladi-form-item-container">
+                                    <div class="ladi-form-item-background"></div>
+                                    <div class="ladi-form-item"><select tabindex="5" name="form_item9"
+                                            class="ladi-form-control ladi-form-control-select" data-selected="">
+                                            <option value="">Bạn là khách mời của ai?</option>
+                                            <option value="Khách mời cô dâu">Khách mời cô dâu</option>
+                                            <option value="Khách mời chú rể">Khách mời chú rể</option>
+                                        </select></div>
+                                </div>
+                            </div><button type="submit" class="ladi-hidden"></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION11" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="IMAGE72" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="IMAGE73" class="ladi-element">
+                <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                </div>
+            </div>
+            <div id="HTML_CODE2" class="ladi-element">
+                <div class="ladi-html-code">
+                    <div id="jmii-wishes">
+
+                        <!-- TIÊU ĐỀ -->
+
+                        <div class="jmii-title">
+                            LỜI CHÚC
+                        </div>
+
+                        <div class="jmii-line"></div>
+
+                        <div class="jmii-caption">
+                            Những lời nhắn từ người thân thương
+                        </div>
+
+
+                        <!-- KHUNG CUỘN -->
+
+                        <div id="jmii-scroll">
+
+                            <div id="jmii-list">
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Ngô Ny</div>
+                                    <div class="jmii-message">Chúc mừng hạnh phúc ac</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Thu A2</div>
+                                    <div class="jmii-message">Mong chờ gặp cô dâu chú rễ dễ thương
+                                        Cô dâu nhớ lời hứa với bé nha: bận làm cô dâu nhưng cũng đừng quên nghía
+                                        thêm ngưu ma vương sơ mi trắng cho bé T 😆</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Quyen Liu</div>
+                                    <div class="jmii-message">Congrats bé Quỳnh &amp; anh Vũ.</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Anh Lak</div>
+                                    <div class="jmii-message">Chúc bé Quỳnh luôn xinh đẹp và hạnh phúc nha</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Nguyen Hien</div>
+                                    <div class="jmii-message">Chúc mừng bạn tui thoát ế</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Johan</div>
+                                    <div class="jmii-message">May your marriage be filled with joy, laughter and
+                                        endless love. Wishing you a beautiful wedding day and a wonderful life
+                                        together</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">nana</div>
+                                    <div class="jmii-message">Congratulations my queen 👸</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Nhung Le</div>
+                                    <div class="jmii-message">See you there!</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Quỳnh Lan</div>
+                                    <div class="jmii-message">em sẵn sàng rồi nha🤩</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Aung Lay</div>
+                                    <div class="jmii-message">Congratulations Our Q 🥰🥰🥰</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Phan Thị Đài Trang</div>
+                                    <div class="jmii-message">Chúc vc Chị mãi yêu thương nhường nhịn nhau suốt đời
+                                    </div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Tuấn (Alton)</div>
+                                    <div class="jmii-message">Chúc mừng Quỳnh nha, mãi iu</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Chị Hạnh</div>
+                                    <div class="jmii-message">Chúc mừng hạnh phúc hai bạn! Chúc bạn bước vào hành
+                                        trình mới với thật nhiều yêu thương, bình an và hạnh phúc. Mong rằng tổ ấm
+                                        của hai bạn sẽ luôn tràn ngập tiếng cười, đồng hành cùng nhau vượt qua mọi
+                                        thử thách và nắm tay nhau đến bạc đầu</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Phú</div>
+                                    <div class="jmii-message">Chúc hai anh chị mãi mãi yêu thương, đồng hành và cùng
+                                        nhau viết nên một cuộc sống hôn nhân viên mãn. Trăm năm hạnh phúc!</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Sahmear Alajmi</div>
+                                    <div class="jmii-message">Congratulations! I’m excited for you two and honored
+                                        to attend.</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Trịnh Minh Giàu</div>
+                                    <div class="jmii-message">Chúc chị Quỳnh hạnh phúc bên gia đình mới và sớm có
+                                        thêm nhiều thành viên mới nhen 🤭🤭</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Hải Yến</div>
+                                    <div class="jmii-message">Chúc cô dâu chú rễ trăm năm hạnh phúc 😊</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Anh Ngàn</div>
+                                    <div class="jmii-message">Best wishes on your special day and for a wonderful
+                                        life together</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Juliaaa</div>
+                                    <div class="jmii-message">Good thing takes time ~ cuối cùng thì chị đã tìm được
+                                        bến đỗ của mình. Happy wedding chị iu, hạnh phúc nha 🫶🫶🫶🫶</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Nguyễn thị thuý hằng</div>
+                                    <div class="jmii-message">Chúc 2 bạn mãi hạnh phúc</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Huỳnh Giao</div>
+                                    <div class="jmii-message">Bé iu ơi, e đang hóng tới ngày bé mặc váy cưới lắm lắm
+                                    </div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Dương Thư</div>
+                                    <div class="jmii-message">Nôn nao lắm lắm, mong đến ngày được nhìn thấy Chị
+                                        Quỳnh măc váy cưới. Chúc chị luôn hạnh phúc, vui vẻ. Em còn nhiều điều muốn
+                                        nói lắm. Nhưng tận đáy lòng, mong chị luôn hạnh phúc. 🥰🥰🥰🥰</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">bé híu xinh gái 😚</div>
+                                    <div class="jmii-message">nhất định sẽ có mặt trong ngày trọng đại này 😚</div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Tilun</div>
+                                    <div class="jmii-message">Em chúc chị bé Quỳnh sẽ có 1 cuộc sống viên mãn bên 1
+                                        nửa của mình . Tụi em sẽ quẩy nhiệt tình chung vui cùng cô dâu chú rể nha .
+                                    </div>
+                                </div>
+                                <div class="jmii-wish">
+                                    <div class="jmii-name">Huỳnh Vân</div>
+                                    <div class="jmii-message">Không những trăm năm mà ngàn năm hạnh phúc nha Mèo
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <style>
+                        /* =====================================
+   KHUNG CHÍNH
+===================================== */
+
+                        #jmii-wishes {
+
+                            width: 100%;
+                            height: 100%;
+                            min-height: 0;
+
+                            margin: 0;
+                            padding: 35px 25px 25px;
+
+                            box-sizing: border-box;
+
+                            background: transparent;
+
+                            color: #705628;
+
+                            display: flex;
+                            flex-direction: column;
+
+                            overflow: hidden;
+                        }
+
+
+                        /* =====================================
+   TIÊU ĐỀ
+===================================== */
+
+                        .jmii-title {
+
+                            flex-shrink: 0;
+
+                            font-family:
+                                Georgia,
+                                serif;
+
+                            font-size: 26px;
+
+                            font-weight: 400;
+
+                            letter-spacing: 2px;
+
+                            line-height: 1.3;
+
+                            text-align: center;
+
+                            color: #705628;
+
+                        }
+
+
+                        /* =====================================
+   ĐƯỜNG KẺ DƯỚI TIÊU ĐỀ
+===================================== */
+
+                        .jmii-line {
+
+                            flex-shrink: 0;
+
+                            width: 35px;
+
+                            height: 1px;
+
+                            background: #705628;
+
+                            opacity: .45;
+
+                            margin: 12px auto;
+
+                        }
+
+
+                        /* =====================================
+   SUBTITLE
+===================================== */
+
+                        .jmii-caption {
+
+                            flex-shrink: 0;
+
+                            font-family:
+                                "Lora",
+                                Georgia,
+                                serif;
+
+                            font-size: 12px;
+
+                            font-weight: 400;
+
+                            font-style: italic;
+
+                            line-height: 1.5;
+
+                            text-align: center;
+
+                            color: #705628;
+
+                            opacity: .75;
+
+                            margin-bottom: 20px;
+
+                        }
+
+
+                        /* =====================================
+   KHUNG CUỘN LỜI CHÚC
+===================================== */
+
+                        #jmii-scroll {
+
+                            flex: 1 1 auto;
+
+                            min-height: 0;
+
+                            width: 100%;
+
+                            margin: 0;
+
+                            padding: 0 8px 0 0;
+
+                            box-sizing: border-box;
+
+                            overflow-y: auto;
+
+                            overflow-x: hidden;
+
+                            text-align: left;
+
+                            -webkit-overflow-scrolling: touch;
+
+                            overscroll-behavior: contain;
+
+                            scrollbar-width: thin;
+
+                            scrollbar-color:
+                                rgba(112, 86, 40, .35) transparent;
+
+                        }
+
+
+                        /* =====================================
+   THANH CUỘN
+===================================== */
+
+                        #jmii-scroll::-webkit-scrollbar {
+
+                            width: 4px;
+
+                        }
+
+
+                        #jmii-scroll::-webkit-scrollbar-track {
+
+                            background:
+                                transparent;
+
+                        }
+
+
+                        #jmii-scroll::-webkit-scrollbar-thumb {
+
+                            background:
+                                rgba(112, 86, 40, .35);
+
+                            border-radius:
+                                10px;
+
+                        }
+
+
+                        /* =====================================
+   DANH SÁCH
+===================================== */
+
+                        #jmii-list {
+
+                            width: 100%;
+
+                            margin: 0;
+
+                            padding: 0;
+
+                            box-sizing: border-box;
+
+                        }
+
+
+                        /* =====================================
+   TỪNG LỜI CHÚC
+===================================== */
+
+                        .jmii-wish {
+
+                            display: block;
+
+                            width: 100%;
+
+                            height: auto;
+
+                            min-height: 0;
+
+                            margin: 0;
+
+                            padding:
+                                17px 5px;
+
+                            box-sizing: border-box;
+
+                            /* ĐƯỜNG KẺ MÀU NÂU */
+
+                            border-top:
+                                1px solid rgba(112, 86, 40, .22);
+
+                        }
+
+
+                        /* =====================================
+   TÊN KHÁCH
+===================================== */
+
+                        .jmii-name {
+
+                            display: block;
+
+                            width: 100%;
+
+                            height: auto;
+
+                            margin:
+                                0 0 2px 0;
+
+                            padding: 0;
+
+                            box-sizing: border-box;
+
+                            font-family:
+                                "Lora",
+                                Georgia,
+                                serif;
+
+                            font-size: 14px;
+
+                            font-weight: 600;
+
+                            line-height: 1.4;
+
+                            color: #705628;
+
+                        }
+
+
+                        /* =====================================
+   NỘI DUNG LỜI CHÚC
+===================================== */
+
+                        .jmii-message {
+
+                            display: block;
+
+                            width: 100%;
+
+                            height: auto;
+
+                            min-height: 0;
+
+                            margin: 0;
+
+                            padding: 0;
+
+                            box-sizing: border-box;
+
+                            font-family:
+                                "Lora",
+                                Georgia,
+                                serif;
+
+                            font-size: 12px;
+
+                            font-weight: 400;
+
+                            line-height: 1.8;
+
+                            color: #705628;
+
+                            opacity: .90;
+
+                            white-space: pre-wrap;
+
+                            overflow-wrap: break-word;
+
+                            word-break: normal;
+
+                        }
+
+
+                        /* =====================================
+   LOADING
+===================================== */
+
+                        .jmii-loading {
+
+                            width: 100%;
+
+                            padding:
+                                20px 0;
+
+                            box-sizing: border-box;
+
+                            text-align: center;
+
+                            font-family:
+                                "Lora",
+                                Georgia,
+                                serif;
+
+                            font-size: 12px;
+
+                            line-height: 1.8;
+
+                            color: #705628;
+
+                            opacity: .65;
+
+                        }
+
+
+                        /* =====================================
+   MOBILE
+===================================== */
+
+                        @media (max-width:480px) {
+
+                            #jmii-wishes {
+
+                                padding:
+                                    30px 22px 25px;
+
+                            }
+
+
+                            .jmii-title {
+
+                                font-size:
+                                    25px;
+
+                            }
+
+
+                            .jmii-caption {
+
+                                font-size:
+                                    12px;
+
+                                margin-bottom:
+                                    18px;
+
+                            }
+
+
+                            .jmii-name {
+
+                                font-size:
+                                    14px;
+
+                                margin-bottom:
+                                    2px;
+
+                            }
+
+
+                            .jmii-message {
+
+                                font-size:
+                                    12px;
+
+                                line-height:
+                                    1.8;
+
+                            }
+
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION9" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="BOX22" class="ladi-element">
+                <div class="ladi-box ladi-transition"></div>
+            </div>
+            <div id="BOX51" class="ladi-element">
+                <div class="ladi-box ladi-transition"></div>
+            </div>
+            <div id="GROUP71" class="ladi-element">
+                <div class="ladi-group">
+                    <div id="HEADLINE129" class="ladi-element ladi-animation-hidden">
+                        <h2 class="ladi-headline ladi-transition">Cảm ơn bạn đã dành tình cảm cho chúng mình!<br>Sự
+                            hiện diện của bạn chính là món quà ý nghĩa nhất, và chúng mình vô cùng trân quý khi được
+                            cùng bạn chia sẻ niềm hạnh phúc trong ngày trọng đại này.</h2>
+                    </div>
+                    <div id="HEADLINE130" class="ladi-element ladi-animation-hidden">
+                        <h3 class="ladi-headline ladi-transition">Xin chân thành cảm ơn!<br></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="SECTION_POPUP" class="ladi-section">
+        <div class="ladi-section-background"></div>
+        <div class="ladi-container">
+            <div id="POPUP1" class="ladi-element">
+                <div class="ladi-popup">
+                    <div class="ladi-popup-background"></div>
+                    <div id="IMAGE36" class="ladi-element">
+                        <div class="ladi-image ladi-transition">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="GROUP72" class="ladi-element">
+                        <div class="ladi-group">
+                            <div id="PARAGRAPH1" class="ladi-element">
+                                <div class="ladi-paragraph ladi-transition">Cảm ơn bạn đã dành thời gian phản hồi.
+                                    <br>Chúng mình vô cùng trân quý sự quan tâm của bạn.<br>
+                                </div>
+                            </div>
+                            <div id="HEADLINE131" class="ladi-element">
+                                <h3 class="ladi-headline ladi-transition">Xin chân thành cảm ơn!<br></h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="LINE6" class="ladi-element">
+                        <div class="ladi-line">
+                            <div class="ladi-line-container"></div>
+                        </div>
+                    </div>
+                    <div id="PARAGRAPH2" class="ladi-element">
+                        <div class="ladi-paragraph ladi-transition">21<br>12<br></div>
+                    </div>
+                    <div id="GROUP21" class="ladi-element ladi-animation-hidden">
+                        <div class="ladi-group">
+                            <div id="IMAGE38" class="ladi-element">
+                                <div class="ladi-image ladi-transition">
+                                    <div class="ladi-image-background"></div>
+                                </div>
+                            </div>
+                            <div id="BOX23" class="ladi-element">
+                                <div class="ladi-box ladi-transition"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="IMAGE40" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                    <div id="IMAGE49" class="ladi-element">
+                        <div class="ladi-image">
+                            <div class="ladi-image-background"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="POPUP3" class="ladi-element">
+                <div class="ladi-popup">
+                    <div class="ladi-popup-background"></div>
+                    <div id="GALLERY1" class="ladi-element" data-max-item="9" data-runtime-id="ECzFawHZNN"
+                        data-current="5" data-is-next="true" data-scrolled="true" data-loaded="true"
+                        data-next-time="1794990900393">
+                        <div class="ladi-gallery ladi-gallery-bottom">
+                            <div class="ladi-gallery-view" style="cursor: pointer;">
+                                <div class="ladi-gallery-view-arrow ladi-gallery-view-arrow-left"></div>
+                                <div class="ladi-gallery-view-arrow ladi-gallery-view-arrow-right"></div>
+                                <div class="ladi-gallery-view-item" data-index="0"></div>
+                                <div class="ladi-gallery-view-item" data-index="1"></div>
+                                <div class="ladi-gallery-view-item" data-index="2"></div>
+                                <div class="ladi-gallery-view-item" data-index="3"></div>
+                                <div class="ladi-gallery-view-item" data-index="4"></div>
+                                <div class="ladi-gallery-view-item selected" data-index="5"></div>
+                                <div class="ladi-gallery-view-item" data-index="6"></div>
+                                <div class="ladi-gallery-view-item" data-index="7"></div>
+                                <div class="ladi-gallery-view-item" data-index="8"></div>
+                            </div>
+                            <div class="ladi-gallery-control">
+                                <div class="ladi-gallery-control-box" style="left: 0px;">
+                                    <div class="ladi-gallery-control-item" data-index="0"></div>
+                                    <div class="ladi-gallery-control-item" data-index="1"></div>
+                                    <div class="ladi-gallery-control-item" data-index="2"></div>
+                                    <div class="ladi-gallery-control-item" data-index="3"></div>
+                                    <div class="ladi-gallery-control-item" data-index="4"></div>
+                                    <div class="ladi-gallery-control-item selected" data-index="5"></div>
+                                    <div class="ladi-gallery-control-item" data-index="6"></div>
+                                    <div class="ladi-gallery-control-item" data-index="7"></div>
+                                    <div class="ladi-gallery-control-item" data-index="8"></div>
+                                </div>
+                                <div class="ladi-gallery-control-arrow ladi-gallery-control-arrow-left opacity-0">
+                                </div>
+                                <div class="ladi-gallery-control-arrow ladi-gallery-control-arrow-right opacity-0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="backdrop-popup" class="backdrop-popup"></div>
+<div id="backdrop-dropbox" class="backdrop-dropbox"></div>
+<div id="lightbox-screen" class="lightbox-screen"></div>
