@@ -3,7 +3,7 @@
     <!-- Top NGÀY CHUNG ĐÔI Header -->
     <div class="hero-header reveal-fade-up">
       <p class="script-subtitle font-script">NGÀY CHUNG ĐÔI</p>
-      <h1 class="couple-title font-display">Thành & Trang</h1>
+      <h1 class="couple-title font-display">Lâm & Trang</h1>
       <p class="save-date-tag font-serif">{{ eventDate }}</p>
     </div>
 
@@ -11,7 +11,7 @@
     <div class="hero-portrait-card reveal-scale delay-200">
       <div class="polaroid-wrapper">
         <div class="photo-frame">
-          <img :src="coverImage" alt="Xuân Thành & Thu Trang Wedding" class="couple-img" loading="eager" />
+          <img :src="coverImage" alt="Tùng Lâm & Quỳnh Trang Wedding" class="couple-img" loading="eager" />
         </div>
 
         <!-- Ribbon / Bow Tie Decoration -->

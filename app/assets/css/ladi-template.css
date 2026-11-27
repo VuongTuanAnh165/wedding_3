@@ -4249,7 +4249,7 @@ body {
     background-image: url("/images/6.webp");
     background-size: cover;
     background-origin: content-box;
-    background-position: center center;
+    background-position: center -30px;
     background-repeat: repeat;
     background-attachment: scroll;
 }
@@ -4274,7 +4274,7 @@ body {
     background-image: url("/images/5.webp");
     background-size: cover;
     background-origin: content-box;
-    background-position: center center;
+    background-position: center -20px;
     background-repeat: repeat;
     background-attachment: scroll;
     transform: rotate(-11deg);
@@ -4866,7 +4866,7 @@ body {
     background-image: url("/images/15.webp");
     background-size: cover;
     background-origin: content-box;
-    background-position: center center;
+    background-position: center -50px;
     background-repeat: repeat;
     background-attachment: scroll;
 }
@@ -6927,4 +6927,30 @@ body {
 
     }
 
+}
+
+
+/* ================= IMAGE RENDERING & SMOOTHING ================= */
+.ladi-box,
+.ladi-image-background,
+.ladi-image {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    image-rendering: auto;
+}
+
+#SECTION7 .ladi-box,
+#BOX42>.ladi-box,
+#BOX43>.ladi-box,
+#BOX44>.ladi-box,
+#BOX45>.ladi-box,
+#BOX46>.ladi-box,
+#BOX47>.ladi-box,
+#BOX48>.ladi-box,
+#BOX49>.ladi-box {
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
 }

@@ -32,8 +32,8 @@ export interface SideSpecificConfig {
   countdownHeader?: string
   partyLabel: string
   // Thứ tự tên cô dâu & chú rể theo từng nhà:
-  // Nhà trai: Chú rể trước, Cô dâu sau (Thành & Trang, Xuân Thành & Thu Trang)
-  // Nhà gái: Cô dâu trước, Chú rể sau (Trang & Thành, Thu Trang & Xuân Thành)
+  // Nhà trai: Chú rể trước, Cô dâu sau (Lâm & Trang, Tùng Lâm & Quỳnh Trang)
+  // Nhà gái: Cô dâu trước, Chú rể sau (Trang & Lâm, Quỳnh Trang & Tùng Lâm)
   heroNames: string
   firstPersonName: string
   secondPersonName: string
@@ -92,16 +92,16 @@ export interface SharedWeddingConfig {
 // 1. THÔNG TIN CHUNG (Áp dụng cho cả Nhà trai & Nhà gái)
 export const weddingShared: SharedWeddingConfig = {
   groom: {
-    name: 'Dương Xuân Thành',
-    shortName: 'Xuân Thành',
-    father: 'Ông Dương Xuân Thu',
-    mother: 'Bà Vũ Thị Loan'
+    name: 'Mạc Tùng Lâm',
+    shortName: 'Tùng Lâm',
+    father: 'Ông Mạc Văn Thắng',
+    mother: 'Bà Nguyễn Thị Hưng'
   },
   bride: {
-    name: 'Vũ Thu Trang',
-    shortName: 'Thu Trang',
-    father: 'Ông Vũ Đức Khải',
-    mother: 'Bà Hoàng Thị Phương'
+    name: 'Vũ Thị Quỳnh Trang',
+    shortName: 'Quỳnh Trang',
+    father: 'Ông Vũ Văn Kiên',
+    mother: 'Bà Đinh Thị Thạo'
   },
   meta: {
     ogImage: 'https://static.ladipage.net/6322a62f2dad980013bb5005/571372648_1401349385330791_7634124945013556421_n-20251031104042-8uzz1.jpg',
@@ -114,7 +114,7 @@ export const weddingShared: SharedWeddingConfig = {
   },
   wishesApi: {
     endpoint: 'https://script.google.com/macros/s/AKfycbxttwY2SD9BgiYW9SqA7GbuMb-QQjCUZjOCFnOgWUml-1Tvi4UdZ-5dThgYYxrgPsHqvQ/exec',
-    weddingId: 'thanhtrang'
+    weddingId: 'lamtrang'
   }
 }
 
@@ -130,19 +130,19 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
     countdownHeader: 'NGÀY TRỌNG ĐẠI SẼ DIỄN RA SAU',
     partyLabel: 'TRÂN TRỌNG MỜI BẠN ĐẾN CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI',
     // Nhà trai: Chú rể trước, Cô dâu sau
-    heroNames: 'Thành&nbsp; &amp;Trang',
-    firstPersonName: 'Xuân Thành',
-    secondPersonName: 'Thu Trang',
-    saveTheDateText: '27.12.2026',
+    heroNames: 'Lâm&nbsp; &amp;Trang',
+    firstPersonName: 'Tùng Lâm',
+    secondPersonName: 'Quỳnh Trang',
+    saveTheDateText: '17.01.2027',
     firstFamily: {
       title: 'NHÀ TRAI',
-      father: 'Ông Dương Xuân Thu',
-      mother: 'Bà Vũ Thị Loan'
+      father: 'Ông Mạc Văn Thắng',
+      mother: 'Bà Nguyễn Thị Hưng'
     },
     secondFamily: {
       title: 'NHÀ GÁI',
-      father: 'Ông Vũ Đức Khải',
-      mother: 'Bà Hoàng Thị Phương'
+      father: 'Ông Vũ Văn Kiên',
+      mother: 'Bà Đinh Thị Thạo'
     },
     timelineTitle: 'Lịch trình buổi tiệc',
     timeline: [
@@ -151,16 +151,16 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
       { time: '11:30', title: 'KHAI TIỆC' }
     ],
     event: {
-      date: '2026-12-27T10:30:00+07:00',
-      day: '27',
-      month: 'tháng 12',
-      year: 'năm 2026',
+      date: '2027-01-17T10:30:00+07:00',
+      day: '17',
+      month: 'tháng 01',
+      year: 'năm 2027',
       time: '10:30, CHỦ NHẬT',
-      formattedDate: 'Chủ Nhật, ngày 27 tháng 12 năm 2026',
-      lunarDate: '(19 THÁNG 11 NĂM BÍNH NGỌ)',
-      venueTitle: 'SẢNH SAPPHIRE,<br>TRUNG TÂM TIỆC CƯỚI ÂU CƠ',
-      venueAddress: 'SỐ 1A, ĐƯỜNG NGUYỄN HỮU CẦU, PHƯỜNG HẢI DƯƠNG, TP. HẢI PHÒNG',
-      mapUrl: 'https://maps.app.goo.gl/8nEB8VrL8uGrgUmC6'
+      formattedDate: 'Chủ Nhật, ngày 17 tháng 01 năm 2027',
+      lunarDate: '(10 THÁNG 12 NĂM BÍNH NGỌ)',
+      venueTitle: 'TỔ CHỨC TẠI TƯ GIA NHÀ TRAI',
+      venueAddress: 'Thôn Miếu Lãng, xã Nam Sách, TP Hải Phòng',
+      mapUrl: 'https://maps.app.goo.gl/q8dWGYjqP6bi4o3Y8'
     },
     banking: {
       title: 'Chú rể',
@@ -170,8 +170,8 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
       qrImage: 'https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/screenshot_1763309137-20251116160544-zqlfc.png'
     },
     meta: {
-      title: 'Xuân Thành & Thu Trang',
-      description: 'Thiệp cưới điện tử của Xuân Thành & Thu Trang'
+      title: 'Tùng Lâm & Quỳnh Trang',
+      description: 'Thiệp cưới điện tử của Tùng Lâm & Quỳnh Trang'
     }
   },
 
@@ -186,19 +186,19 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
     countdownHeader: 'NGÀY TRỌNG ĐẠI SẼ DIỄN RA SAU',
     partyLabel: 'TRÂN TRỌNG MỜI BẠN ĐẾN CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI',
     // Nhà gái: Cô dâu trước, Chú rể sau
-    heroNames: 'Trang&nbsp; &amp;Thành',
-    firstPersonName: 'Thu Trang',
-    secondPersonName: 'Xuân Thành',
-    saveTheDateText: '26.12.2026',
+    heroNames: 'Trang&nbsp; &amp;Lâm',
+    firstPersonName: 'Quỳnh Trang',
+    secondPersonName: 'Tùng Lâm',
+    saveTheDateText: '16.01.2027',
     firstFamily: {
       title: 'NHÀ GÁI',
-      father: 'Ông Vũ Đức Khải',
-      mother: 'Bà Hoàng Thị Phương'
+      father: 'Ông Vũ Văn Kiên',
+      mother: 'Bà Đinh Thị Thạo'
     },
     secondFamily: {
       title: 'NHÀ TRAI',
-      father: 'Ông Dương Xuân Thu',
-      mother: 'Bà Vũ Thị Loan'
+      father: 'Ông Mạc Văn Thắng',
+      mother: 'Bà Nguyễn Thị Hưng'
     },
     timelineTitle: 'Lịch trình buổi tiệc',
     timeline: [
@@ -207,27 +207,27 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
       { time: '16:00', title: 'KHAI TIỆC' }
     ],
     event: {
-      date: '2026-12-26T16:00:00+07:00',
-      day: '26',
-      month: 'tháng 12',
-      year: 'năm 2026',
+      date: '2027-01-16T16:00:00+07:00',
+      day: '16',
+      month: 'tháng 01',
+      year: 'năm 2027',
       time: '16:00, THỨ BẢY',
-      formattedDate: 'Thứ Bảy, ngày 26 tháng 12 năm 2026',
-      lunarDate: '(18 THÁNG 11 NĂM BÍNH NGỌ)',
-      venueTitle: 'TƯ GIA NHÀ GÁI',
-      venueAddress: 'SỐ 4 NGÕ 9, LIỄU TRÀNG, PHƯỜNG TÂN HƯNG, TP HẢI PHÒNG',
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=20.90443514932916,106.32111051971562&gidzl=SXneCrG5Psns2syrNnvdRNuAQpT0IMKyDbm_Oq8OCszc3Jaq4naqFc1OEZ5273jcPbrcEZ8G83bkK0veQm'
+      formattedDate: 'Thứ Bảy, ngày 16 tháng 01 năm 2027',
+      lunarDate: '(09 THÁNG 12 NĂM BÍNH NGỌ)',
+      venueTitle: 'TỔ CHỨC TẠI TƯ GIA NHÀ GÁI',
+      venueAddress: 'Thôn Bắc Phú, Xã An Phú, TP Hải Phòng',
+      mapUrl: 'https://maps.app.goo.gl/Qahnw1c8b7P5GqDm8'
     },
     banking: {
       title: 'Cô dâu',
-      accountHolder: 'Dương Thu Trang',
+      accountHolder: 'Vũ Thị Quỳnh Trang',
       bankName: 'Vietcombank',
       accountNumber: '0123456789',
       qrImage: 'https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/screenshot_1763309137-20251116160544-zqlfc.png'
     },
     meta: {
-      title: 'Thu Trang & Xuân Thành',
-      description: 'Thiệp cưới điện tử của Thu Trang & Xuân Thành'
+      title: 'Quỳnh Trang & Tùng Lâm',
+      description: 'Thiệp cưới điện tử của Quỳnh Trang & Tùng Lâm'
     }
   }
 }

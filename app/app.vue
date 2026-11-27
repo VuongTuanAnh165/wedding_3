@@ -528,7 +528,7 @@
                     <div id="GROUP43" class="ladi-element">
                         <div class="ladi-group">
                             <div id="HEADLINE81" class="ladi-element">
-                                <h3 class="ladi-headline ladi-transition">Tháng Mười Hai<br></h3>
+                                <h3 class="ladi-headline ladi-transition">Tháng Một<br></h3>
                             </div>
                             <div id="GROUP37" class="ladi-element">
                                 <div class="ladi-group">
@@ -558,15 +558,15 @@
                                         </div>
                                     </div>
 
-                                    <!-- Lịch chuẩn Tháng 12/2026 (December 2026: 31 ngày, ngày 1 vào Thứ Ba) -->
-                                    <div v-for="item in calendarDays2026" :key="item.day"
+                                    <!-- Lịch chuẩn Tháng 01/2027 (January 2027: 31 ngày, ngày 1 vào Thứ Sáu) -->
+                                    <div v-for="item in calendarDays2027" :key="item.day"
                                         class="ladi-element calendar-day-number"
                                         :class="{ 'is-highlighted': item.day === highlightedWeddingDay }"
                                         :style="{ top: `${item.top}px`, left: `${item.left}px` }">
                                         <p class="ladi-headline ladi-transition">{{ item.day }}<br></p>
                                     </div>
 
-                                    <!-- Trái tim khoanh ngày cưới: Nhà trai (27/12/2026), Nhà gái (26/12/2026) -->
+                                    <!-- Trái tim khoanh ngày cưới: Nhà trai (17/01/2027), Nhà gái (16/01/2027) -->
                                     <div id="IMAGE33" class="ladi-element ladi-animation-hidden" :style="heartStyle">
                                         <div class="ladi-image">
                                             <div class="ladi-image-background"></div>
@@ -604,7 +604,7 @@
                                         <p class="ladi-headline">Cô dâu</p>
                                     </div>
                                     <div id="HEADLINE137" class="ladi-element">
-                                        <p class="ladi-headline">Thu Trang<br></p>
+                                        <p class="ladi-headline">Quỳnh Trang<br></p>
                                     </div>
                                 </div>
                             </div>
@@ -614,7 +614,7 @@
                                         <p class="ladi-headline">Chú rể</p>
                                     </div>
                                     <div id="HEADLINE139" class="ladi-element">
-                                        <p class="ladi-headline">Xuân Thành<br></p>
+                                        <p class="ladi-headline">Tùng Lâm<br></p>
                                     </div>
                                 </div>
                             </div>
@@ -1014,70 +1014,70 @@ const switchSide = (side: WeddingSide) => {
     })
 }
 
-// Lịch Tháng 12/2026 (December 2026: 31 ngày, ngày 1 bắt đầu vào Thứ Ba)
+// Lịch Tháng 01/2027 (January 2027: 31 ngày, ngày 1 bắt đầu vào Thứ Sáu)
 // 7 cột phân bổ đều với độ rộng 56px mỗi cột (left: 0, 56, 112, 168, 224, 280, 336)
 // Lề 2 bên thu gọn từ 43px xuống 14px giúp lịch to rõ và sát viền 2 bên chuẩn thiết kế
-const calendarDays2026 = [
-    // Hàng 1 (top: 48px)
-    { day: 1, top: 48, left: 56 },
-    { day: 2, top: 48, left: 112 },
-    { day: 3, top: 48, left: 168 },
-    { day: 4, top: 48, left: 224 },
-    { day: 5, top: 48, left: 280 },
-    { day: 6, top: 48, left: 336 },
+const calendarDays2027 = [
+    // Hàng 1 (top: 48px): 1/1/2027 rơi vào Thứ Sáu (cột 4: left 224)
+    { day: 1, top: 48, left: 224 },
+    { day: 2, top: 48, left: 280 },
+    { day: 3, top: 48, left: 336 },
 
     // Hàng 2 (top: 92px)
-    { day: 7, top: 92, left: 0 },
-    { day: 8, top: 92, left: 56 },
-    { day: 9, top: 92, left: 112 },
-    { day: 10, top: 92, left: 168 },
-    { day: 11, top: 92, left: 224 },
-    { day: 12, top: 92, left: 280 },
-    { day: 13, top: 92, left: 336 },
+    { day: 4, top: 92, left: 0 },
+    { day: 5, top: 92, left: 56 },
+    { day: 6, top: 92, left: 112 },
+    { day: 7, top: 92, left: 168 },
+    { day: 8, top: 92, left: 224 },
+    { day: 9, top: 92, left: 280 },
+    { day: 10, top: 92, left: 336 },
 
     // Hàng 3 (top: 136px)
-    { day: 14, top: 136, left: 0 },
-    { day: 15, top: 136, left: 56 },
-    { day: 16, top: 136, left: 112 },
-    { day: 17, top: 136, left: 168 },
-    { day: 18, top: 136, left: 224 },
-    { day: 19, top: 136, left: 280 },
-    { day: 20, top: 136, left: 336 },
+    { day: 11, top: 136, left: 0 },
+    { day: 12, top: 136, left: 56 },
+    { day: 13, top: 136, left: 112 },
+    { day: 14, top: 136, left: 168 },
+    { day: 15, top: 136, left: 224 },
+    { day: 16, top: 136, left: 280 }, // SAT - Nhà gái (16/01/2027)
+    { day: 17, top: 136, left: 336 }, // SUN - Nhà trai (17/01/2027)
 
     // Hàng 4 (top: 180px)
-    { day: 21, top: 180, left: 0 },
-    { day: 22, top: 180, left: 56 },
-    { day: 23, top: 180, left: 112 },
-    { day: 24, top: 180, left: 168 },
-    { day: 25, top: 180, left: 224 },
-    { day: 26, top: 180, left: 280 }, // SAT - Nhà gái (26/12/2026)
-    { day: 27, top: 180, left: 336 }, // SUN - Nhà trai (27/12/2026)
+    { day: 18, top: 180, left: 0 },
+    { day: 19, top: 180, left: 56 },
+    { day: 20, top: 180, left: 112 },
+    { day: 21, top: 180, left: 168 },
+    { day: 22, top: 180, left: 224 },
+    { day: 23, top: 180, left: 280 },
+    { day: 24, top: 180, left: 336 },
 
     // Hàng 5 (top: 224px)
-    { day: 28, top: 224, left: 0 },
-    { day: 29, top: 224, left: 56 },
-    { day: 30, top: 224, left: 112 },
-    { day: 31, top: 224, left: 168 }
+    { day: 25, top: 224, left: 0 },
+    { day: 26, top: 224, left: 56 },
+    { day: 27, top: 224, left: 112 },
+    { day: 28, top: 224, left: 168 },
+    { day: 29, top: 224, left: 224 },
+    { day: 30, top: 224, left: 280 },
+    { day: 31, top: 224, left: 336 }
 ]
 
-// Ngày cưới cần khoanh: Nhà gái -> 26, Nhà trai -> 27
+// Ngày cưới cần khoanh: Nhà gái -> 16, Nhà trai -> 17
 const highlightedWeddingDay = computed(() => {
-    return currentSide.value === 'gai' ? 26 : 27
+    return currentSide.value === 'gai' ? 16 : 17
 })
 
 // Tọa độ định vị trái tim (#IMAGE33) quanh đúng ngày cưới theo từng bên:
 // - Cột 5 (SAT): tâm 308px -> left = 308 - 23 = 285px
 // - Cột 6 (SUN): tâm 364px -> left = 364 - 23 = 341px
-// - Hàng 4: top ngày cưới 180px, tâm số 193px -> top tim = 174px
+// - Hàng 3: top ngày cưới 136px, tâm số 149px -> top tim = 130px
 const heartStyle = computed(() => {
     if (currentSide.value === 'gai') {
         return {
-            top: '174px',
+            top: '130px',
             left: '285px'
         }
     }
     return {
-        top: '174px',
+        top: '130px',
         left: '341px'
     }
 })
@@ -1676,7 +1676,7 @@ onUnmounted(() => {
 
 /* Floating Side Switcher (Nhà trai / Nhà gái) */
 .side-switcher-bar {
-    display: none !important;
+    /* display: none !important; */
     position: fixed;
     top: 16px;
     right: 16px;
