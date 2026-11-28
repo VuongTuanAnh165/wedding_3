@@ -9,7 +9,7 @@ export interface WishItem {
 }
 
 // Google Apps Script Web App URL kết nối trực tiếp với Google Sheet của bạn
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxttwY2SD9BgiYW9SqA7GbuMb-QQjCUZjOCFnOgWUml-1Tvi4UdZ-5dThgYYxrgPsHqvQ/exec'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyOsdj1vXIdqC0gKKeP_UxqxiTQ_LeM9CeZkzT4c6LUhQM7FFtTn_rG4wUag9gJMTbjNg/exec'
 
 // Bộ nhớ tạm trong phiên làm việc
 let wishesCache: WishItem[] = []

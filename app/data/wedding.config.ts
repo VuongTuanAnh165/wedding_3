@@ -108,12 +108,12 @@ export const weddingShared: SharedWeddingConfig = {
     canonicalUrl: 'https://invitations.jmiiwedding.com/doha'
   },
   music: {
-    title: 'Ngày Này, Người Con Gái Này',
-    src: encodeURI('/audio/Ngày Này, Người Con Gái Này.mp3'),
-    fallbackSrc: encodeURI('/audio/Ngày Này, Người Con Gái Này.mp3')
+    title: 'một đời',
+    src: encodeURI('/audio/một đời.mp3'),
+    fallbackSrc: encodeURI('/audio/một đời.mp3')
   },
   wishesApi: {
-    endpoint: 'https://script.google.com/macros/s/AKfycbxttwY2SD9BgiYW9SqA7GbuMb-QQjCUZjOCFnOgWUml-1Tvi4UdZ-5dThgYYxrgPsHqvQ/exec',
+    endpoint: 'https://script.google.com/macros/s/AKfycbyOsdj1vXIdqC0gKKeP_UxqxiTQ_LeM9CeZkzT4c6LUhQM7FFtTn_rG4wUag9gJMTbjNg/exec',
     weddingId: 'lamtrang'
   }
 }
@@ -164,10 +164,10 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
     },
     banking: {
       title: 'Chú rể',
-      accountHolder: 'Lê Quang Hưng',
-      bankName: 'HD Bank',
-      accountNumber: '010704070064676',
-      qrImage: 'https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/screenshot_1763309137-20251116160544-zqlfc.png'
+      accountHolder: 'Mạc Tùng Lâm',
+      bankName: 'Techcombank',
+      accountNumber: '9797333333',
+      qrImage: '/images/qr_groom.webp'
     },
     meta: {
       title: 'Tùng Lâm & Quỳnh Trang',
@@ -222,8 +222,8 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
       title: 'Cô dâu',
       accountHolder: 'Vũ Thị Quỳnh Trang',
       bankName: 'Vietcombank',
-      accountNumber: '0123456789',
-      qrImage: 'https://w.ladicdn.com/s450x450/6322a62f2dad980013bb5005/screenshot_1763309137-20251116160544-zqlfc.png'
+      accountNumber: '1047738166',
+      qrImage: '/images/qr_bride.webp'
     },
     meta: {
       title: 'Quỳnh Trang & Tùng Lâm',
