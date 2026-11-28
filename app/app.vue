@@ -65,6 +65,15 @@
                             <div id="HEADLINE5" class="ladi-element ladi-animation">
                                 <p class="ladi-headline ladi-transition">{{ currentSideConfig.saveTheDateText }}<br></p>
                             </div>
+                            <!-- Scroll Down Hint Indicator -->
+                            <div class="hero-scroll-hint" role="button" tabindex="0" @click="scrollToNextSection"
+                                title="Cuộn xuống để xem thiệp cưới">
+                                <span class="scroll-hint-text">Cuộn xuống</span>
+                                <svg class="scroll-hint-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1131,18 +1140,37 @@ const showToast = (msg: string) => {
     }, 2500)
 }
 
+// Cuộn mượt xuống SECTION2 từ cover full screen
+const scrollToNextSection = () => {
+    const sec2 = document.getElementById('SECTION2')
+    if (sec2) {
+        sec2.scrollIntoView({ behavior: 'smooth' })
+    }
+}
+
 // 1. Mobile Viewport Auto-scaling for all mobile screens (iPhone SE 375px, 390px, 360px, etc.)
 const initViewport = () => {
     if (typeof window === 'undefined') return
     const applyScaling = () => {
         const w = window.innerWidth
+        const h = window.innerHeight
         const wraper = document.querySelector('.ladi-wraper') as HTMLElement | null
-        if (!wraper) return
+        const hero = document.getElementById('SECTION1')
         if (w <= 420 && w > 0) {
             const scale = w / 420
-            wraper.style.zoom = String(scale)
+            if (wraper) wraper.style.zoom = String(scale)
+            // Bù trừ tỷ lệ zoom để đạt chính xác 100% viewport trên mọi thiết bị mobile
+            if (hero) {
+                const targetH = (h * 420) / w
+                hero.style.setProperty('height', `${targetH}px`, 'important')
+                hero.style.setProperty('min-height', `${targetH}px`, 'important')
+            }
         } else {
-            wraper.style.zoom = ''
+            if (wraper) wraper.style.zoom = ''
+            if (hero) {
+                hero.style.setProperty('height', `${h}px`, 'important')
+                hero.style.setProperty('min-height', `${h}px`, 'important')
+            }
         }
     }
 
@@ -2435,6 +2463,160 @@ onUnmounted(() => {
 :deep(#SECTION7 #GROUP75),
 :deep(#SECTION7 #BOX14) {
     height: 1327px !important;
+}
+
+/* ========================================================
+   SECTION 1 - FULL SCREEN HERO COVER (100dvh / 100vh)
+   ======================================================== */
+/* Mobile (w <= 420px): Bù trừ tỷ lệ zoom = (100vw / 420) bằng phép tính ngược lại (420 / 100vw) */
+@media screen and (max-width: 420px) {
+    :deep(#SECTION1) {
+        height: calc(100dvh * 420 / 100vw) !important;
+        min-height: calc(100dvh * 420 / 100vw) !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+}
+
+/* Desktop (w > 420px): Không zoom, nhận trực tiếp 100vh / 100dvh */
+@media screen and (min-width: 421px) {
+    :deep(#SECTION1) {
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+}
+
+:deep(#SECTION1 > .ladi-container) {
+    height: 100% !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    position: relative !important;
+}
+
+:deep(#SECTION1 #GROUP40) {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+:deep(#SECTION1 #BOX1) {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+:deep(#SECTION1 #BOX1 > .ladi-box) {
+    width: 100% !important;
+    height: 100% !important;
+    background-size: cover !important;
+    background-position: center 25% !important;
+    background-repeat: no-repeat !important;
+}
+
+:deep(#SECTION1 #BOX2) {
+    width: 100% !important;
+    height: 52% !important;
+    max-height: 500px !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
+
+:deep(#SECTION1 #BOX2 > .ladi-box) {
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.78) 100%) !important;
+}
+
+:deep(#SECTION1 #HEADLINE4) {
+    width: 100% !important;
+    left: 0 !important;
+    top: auto !important;
+    bottom: 145px !important;
+    position: absolute !important;
+    text-align: center !important;
+}
+
+:deep(#SECTION1 #HEADLINE3) {
+    width: 100% !important;
+    left: 0 !important;
+    top: auto !important;
+    bottom: 105px !important;
+    position: absolute !important;
+    text-align: center !important;
+}
+
+:deep(#SECTION1 #HEADLINE5) {
+    width: 100% !important;
+    left: 0 !important;
+    top: auto !important;
+    bottom: 58px !important;
+    position: absolute !important;
+    text-align: center !important;
+}
+
+:deep(#SECTION1 #HEADLINE4 > .ladi-headline),
+:deep(#SECTION1 #HEADLINE3 > .ladi-headline),
+:deep(#SECTION1 #HEADLINE5 > .ladi-headline) {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6) !important;
+}
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    animation: heroScrollBounce 2s infinite ease-in-out;
+    opacity: 0.85;
+    user-select: none;
+    transition: opacity 0.25s ease;
+}
+
+.hero-scroll-hint:hover {
+    opacity: 1;
+}
+
+.scroll-hint-text {
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.scroll-hint-arrow {
+    width: 18px;
+    height: 18px;
+    stroke: rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes heroScrollBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translate(-50%, 0);
+    }
+    40% {
+        transform: translate(-50%, -7px);
+    }
+    60% {
+        transform: translate(-50%, -3px);
+    }
 }
 
 /* Khoảng cách SECTION8 hiển thị vừa vặn nút GỬI QUÀ MỪNG CƯỚI */
