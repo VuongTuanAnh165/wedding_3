@@ -4556,7 +4556,7 @@ body {
     background-image: url("/images/12.webp");
     background-size: cover;
     background-origin: content-box;
-    background-position: center center;
+    background-position: center bottom;
     background-repeat: repeat;
     background-attachment: scroll;
 }
@@ -4579,7 +4579,7 @@ body {
     background-image: url("/images/14.webp");
     background-size: cover;
     background-origin: content-box;
-    background-position: center center;
+    background-position: center bottom;
     background-repeat: repeat;
     background-attachment: scroll;
 }
@@ -4854,17 +4854,17 @@ body {
 }
 
 #SECTION9 {
-    height: 364px;
+    height: 425px;
 }
 
 #BOX22 {
     width: 420px;
-    height: 318.389px;
+    height: 425px;
 }
 
 #BOX22,
 #BOX51 {
-    top: 0.611px;
+    top: 0px;
     left: 0px;
 }
 
@@ -4872,18 +4872,20 @@ body {
     background-image: url("/images/15.webp");
     background-size: cover;
     background-origin: content-box;
-    background-position: center -50px;
-    background-repeat: repeat;
+    background-position: center -48px;
+    background-repeat: no-repeat;
     background-attachment: scroll;
 }
 
 #BOX51 {
     width: 420px;
-    height: 267.167px;
+    height: 215px;
+    top: 210px;
+    left: 0px;
 }
 
 #BOX51>.ladi-box {
-    background-image: linear-gradient(rgba(3, 3, 3, 0.6) 0%, rgba(234, 237, 238, 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(111, 7, 29, 0) 0%, rgba(45, 3, 12, 0.78) 35%, rgba(18, 1, 5, 0.95) 100%);
     background-color: initial;
     background-size: initial;
     background-origin: initial;
@@ -4893,36 +4895,38 @@ body {
 }
 
 #GROUP71 {
-    width: 344px;
-    height: 135.4px;
-    top: 36.691px;
-    left: 38.389px;
+    width: 360px;
+    height: 160px;
+    top: 235px;
+    left: 30px;
 }
 
 #HEADLINE129 {
-    width: 344px;
+    width: 360px;
 }
 
 #HEADLINE129>.ladi-headline {
     font-family: TESQSSRUdVTEFSLlRURg;
-    font-size: 12.68px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.65;
     color: rgb(255, 255, 255);
     text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 #HEADLINE130 {
-    width: 200px;
-    top: 100.4px;
-    left: 72px;
+    width: 360px;
+    top: 92px;
+    left: 0px;
 }
 
 #HEADLINE130>.ladi-headline {
     font-family: 'VVZOSGhVGFMSdGY', 'Great Vibes', 'Lora', cursive, serif;
-    font-size: 28px;
-    line-height: 1.35;
-    color: rgb(255, 255, 255);
+    font-size: 32px;
+    line-height: 1.3;
+    color: #ffffff;
     text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 #GROUP78 {

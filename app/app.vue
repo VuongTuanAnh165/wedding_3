@@ -2699,24 +2699,94 @@ onUnmounted(() => {
     padding-right: 6px !important;
 }
 
-/* Đóng gọn footer SECTION9 sau khi bỏ thanh link mạng xã hội / logo */
+/* Footer SECTION9 - Lời cảm ơn */
 :deep(#SECTION9) {
-    height: 318px !important;
+    height: 425px !important;
+    position: relative !important;
+}
+
+:deep(#BOX22) {
+    width: 420px !important;
+    height: 425px !important;
+    top: 0px !important;
+    left: 0px !important;
+}
+
+:deep(#BOX22 > .ladi-box) {
+    background-image: url("/images/15.webp") !important;
+    background-size: cover !important;
+    background-position: center -48px !important;
+    background-repeat: no-repeat !important;
+}
+
+:deep(#BOX51) {
+    width: 420px !important;
+    height: 215px !important;
+    top: 210px !important;
+    left: 0px !important;
+    z-index: 2 !important;
+}
+
+:deep(#BOX51 > .ladi-box) {
+    background-image: linear-gradient(to bottom, rgba(111, 7, 29, 0) 0%, rgba(45, 3, 12, 0.78) 35%, rgba(18, 1, 5, 0.95) 100%) !important;
+}
+
+:deep(#GROUP71) {
+    width: 360px !important;
+    height: 160px !important;
+    top: 235px !important;
+    left: 30px !important;
+    z-index: 5 !important;
+}
+
+:deep(#HEADLINE129) {
+    width: 360px !important;
+    top: 0px !important;
+    left: 0px !important;
+}
+
+:deep(#HEADLINE129 > .ladi-headline) {
+    font-family: 'Lora', Georgia, serif !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+:deep(#HEADLINE129.ladi-animation > .ladi-headline) {
+    animation: fadeInUp 0.8s ease-out 0.15s both !important;
 }
 
 :deep(#HEADLINE130) {
-    width: 280px !important;
-    left: 32px !important;
+    width: 360px !important;
+    top: 92px !important;
+    left: 0px !important;
 }
 
 :deep(#HEADLINE130 > .ladi-headline) {
-    font-family: 'VVZOSGhVGFMSdGY', 'Great Vibes', 'Playball', 'Lora', cursive, serif !important;
-    font-size: 39px !important;
+    font-family: 'Great Vibes', 'Playball', 'Lora', cursive, serif !important;
+    font-size: 35px !important;
     line-height: 1.3 !important;
     color: #ffffff !important;
     text-align: center !important;
     font-style: italic !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+}
+
+:deep(#HEADLINE130.ladi-animation > .ladi-headline) {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both !important;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 @media (max-width: 380px) {
