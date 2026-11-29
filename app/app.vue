@@ -50,7 +50,7 @@
                 <div class="ladi-container">
                     <div id="GROUP40" class="ladi-element">
                         <div class="ladi-group">
-                            <div id="BOX1" class="ladi-element">
+                            <div id="BOX1" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(1)">
                                 <div class="ladi-box ladi-transition"></div>
                             </div>
                             <div id="BOX2" class="ladi-element">
@@ -208,7 +208,7 @@
                                             <div class="ladi-image-background"></div>
                                         </div>
                                     </div>
-                                    <div id="BOX5" class="ladi-element">
+                                    <div id="BOX5" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(2)">
                                         <div class="ladi-box"></div>
                                     </div>
                                 </div>
@@ -230,7 +230,7 @@
             <div id="SECTION3" class="ladi-section">
                 <div class="ladi-section-background"></div>
                 <div class="ladi-container">
-                    <div id="BOX6" class="ladi-element">
+                    <div id="BOX6" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(3)">
                         <div class="ladi-box ladi-transition"></div>
                     </div>
                     <div id="BOX7" class="ladi-element">
@@ -387,7 +387,7 @@
             <div id="SECTION5" class="ladi-section">
                 <div class="ladi-section-background"></div>
                 <div class="ladi-container">
-                    <div id="BOX8" class="ladi-element">
+                    <div id="BOX8" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(4)">
                         <div class="ladi-box ladi-transition"></div>
                     </div>
                     <div id="GROUP51" class="ladi-element">
@@ -594,7 +594,7 @@
                                             <div class="ladi-image-background"></div>
                                         </div>
                                     </div>
-                                    <div id="BOX32" class="ladi-element">
+                                    <div id="BOX32" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(6)">
                                         <div class="ladi-box"></div>
                                     </div>
                                     <div id="IMAGE46" class="ladi-element">
@@ -602,7 +602,7 @@
                                             <div class="ladi-image-background"></div>
                                         </div>
                                     </div>
-                                    <div id="BOX33" class="ladi-element">
+                                    <div id="BOX33" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(5)">
                                         <div class="ladi-box"></div>
                                     </div>
                                 </div>
@@ -652,34 +652,34 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="BOX42" class="ladi-element ladi-animation-hidden">
+                            <div id="BOX42" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(7)">
                                 <div class="ladi-box"></div>
                             </div>
-                            <div id="BOX43" class="ladi-element ladi-animation-hidden">
+                            <div id="BOX43" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(8)">
                                 <div class="ladi-box"></div>
                             </div>
-                            <div id="BOX44" class="ladi-element ladi-animation-hidden">
+                            <div id="BOX44" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(9)">
                                 <div class="ladi-box"></div>
                             </div>
-                            <div id="BOX45" class="ladi-element ladi-animation-hidden">
+                            <div id="BOX45" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(10)">
                                 <div class="ladi-box"></div>
                             </div>
                             <div id="GROUP68" class="ladi-element">
                                 <div class="ladi-group">
-                                    <div id="BOX46" class="ladi-element ladi-animation-hidden">
+                                    <div id="BOX46" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(11)">
                                         <div class="ladi-box"></div>
                                     </div>
-                                    <div id="BOX47" class="ladi-element ladi-animation-hidden">
+                                    <div id="BOX47" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(12)">
                                         <div class="ladi-box"></div>
                                     </div>
                                 </div>
                             </div>
                             <div id="GROUP67" class="ladi-element">
                                 <div class="ladi-group">
-                                    <div id="BOX48" class="ladi-element ladi-animation-hidden">
+                                    <div id="BOX48" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(13)">
                                         <div class="ladi-box"></div>
                                     </div>
-                                    <div id="BOX49" class="ladi-element ladi-animation-hidden">
+                                    <div id="BOX49" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(14)">
                                         <div class="ladi-box"></div>
                                     </div>
                                 </div>
@@ -897,7 +897,7 @@
             <div id="SECTION9" class="ladi-section">
                 <div class="ladi-section-background"></div>
                 <div class="ladi-container">
-                    <div id="BOX22" class="ladi-element">
+                    <div id="BOX22" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(15)">
                         <div class="ladi-box ladi-transition"></div>
                     </div>
                     <div id="BOX51" class="ladi-element">
@@ -919,54 +919,6 @@
                     </div>
                 </div>
             </div>
-            <div id="SECTION_POPUP" class="ladi-section">
-                <div class="ladi-section-background"></div>
-                <div class="ladi-container">
-                    <div id="POPUP3" class="ladi-element">
-                        <div class="ladi-popup">
-                            <div class="ladi-popup-background"></div>
-                            <div id="GALLERY1" class="ladi-element" data-max-item="9" data-runtime-id="ECzFawHZNN"
-                                data-current="5" data-is-next="true" data-scrolled="true" data-loaded="true"
-                                data-next-time="1794990900393">
-                                <div class="ladi-gallery ladi-gallery-bottom">
-                                    <div class="ladi-gallery-view" style="cursor: pointer;">
-                                        <div class="ladi-gallery-view-arrow ladi-gallery-view-arrow-left"></div>
-                                        <div class="ladi-gallery-view-arrow ladi-gallery-view-arrow-right"></div>
-                                        <div class="ladi-gallery-view-item" data-index="0"></div>
-                                        <div class="ladi-gallery-view-item" data-index="1"></div>
-                                        <div class="ladi-gallery-view-item" data-index="2"></div>
-                                        <div class="ladi-gallery-view-item" data-index="3"></div>
-                                        <div class="ladi-gallery-view-item" data-index="4"></div>
-                                        <div class="ladi-gallery-view-item selected" data-index="5"></div>
-                                        <div class="ladi-gallery-view-item" data-index="6"></div>
-                                        <div class="ladi-gallery-view-item" data-index="7"></div>
-                                        <div class="ladi-gallery-view-item" data-index="8"></div>
-                                    </div>
-                                    <div class="ladi-gallery-control">
-                                        <div class="ladi-gallery-control-box" style="left: 0px;">
-                                            <div class="ladi-gallery-control-item" data-index="0"></div>
-                                            <div class="ladi-gallery-control-item" data-index="1"></div>
-                                            <div class="ladi-gallery-control-item" data-index="2"></div>
-                                            <div class="ladi-gallery-control-item" data-index="3"></div>
-                                            <div class="ladi-gallery-control-item" data-index="4"></div>
-                                            <div class="ladi-gallery-control-item selected" data-index="5"></div>
-                                            <div class="ladi-gallery-control-item" data-index="6"></div>
-                                            <div class="ladi-gallery-control-item" data-index="7"></div>
-                                            <div class="ladi-gallery-control-item" data-index="8"></div>
-                                        </div>
-                                        <div
-                                            class="ladi-gallery-control-arrow ladi-gallery-control-arrow-left opacity-0">
-                                        </div>
-                                        <div
-                                            class="ladi-gallery-control-arrow ladi-gallery-control-arrow-right opacity-0">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
         <div id="backdrop-popup" class="backdrop-popup"></div>
         <div id="backdrop-dropbox" class="backdrop-dropbox"></div>
@@ -978,6 +930,14 @@
             :accounts="giftAccounts"
             :initial-index="giftModalInitialIndex"
         />
+
+        <!-- Photo Lightbox Modal (Xem Full Album Ảnh HD) -->
+        <LightboxModal
+            :is-open="isLightboxOpen"
+            :initial-index="lightboxInitialIndex"
+            :photos="weddingGalleryPhotos"
+            @close="closeLightbox"
+        />
     </div>
 </template>
 
@@ -986,9 +946,48 @@ import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from
 import { useRoute, useRouter, useHead } from '#imports'
 import { weddingShared, weddingSides, resolveWeddingSide, formatInvitationLead, type WeddingSide } from '~/data/wedding.config'
 import GiftModal from '~/components/modals/GiftModal.vue'
+import LightboxModal, { type LightboxPhoto } from '~/components/modals/LightboxModal.vue'
 
 const route = useRoute()
 const router = useRouter()
+
+// 0. Photo Lightbox Modal (Mở album ảnh chất lượng gốc từ images_modal)
+const isLightboxOpen = ref(false)
+const lightboxInitialIndex = ref(0)
+
+const weddingGalleryPhotos: LightboxPhoto[] = [
+    { id: 1, url: '/images_modal/1.webp', thumb: '/images/1.webp', caption: 'Ngày Chung Đôi - Mạc Tùng Lâm & Vũ Thị Quỳnh Trang' },
+    { id: 2, url: '/images_modal/2.webp', thumb: '/images/2.webp', caption: 'Chú rể Mạc Tùng Lâm' },
+    { id: 3, url: '/images_modal/3.webp', thumb: '/images/3.webp', caption: 'Cô dâu Vũ Thị Quỳnh Trang' },
+    { id: 4, url: '/images_modal/4.webp', thumb: '/images/4.webp', caption: 'Se Duyên - Chung Đôi Trọn Đời' },
+    { id: 5, url: '/images_modal/5.webp', thumb: '/images/5.webp', caption: 'Lễ Thành Hôn - Vu Quy' },
+    { id: 6, url: '/images_modal/6.webp', thumb: '/images/6.webp', caption: 'Khoảnh Khắc Hạnh Phúc' },
+    { id: 7, url: '/images_modal/7.webp', thumb: '/images/7.webp', caption: 'Khoảnh Khắc Yêu Thương 01' },
+    { id: 8, url: '/images_modal/8.webp', thumb: '/images/8.webp', caption: 'Khoảnh Khắc Yêu Thương 02' },
+    { id: 9, url: '/images_modal/9.webp', thumb: '/images/9.webp', caption: 'Khoảnh Khắc Yêu Thương 03' },
+    { id: 10, url: '/images_modal/10.webp', thumb: '/images/10.webp', caption: 'Khoảnh Khắc Yêu Thương 04' },
+    { id: 11, url: '/images_modal/11.webp', thumb: '/images/11.webp', caption: 'Khoảnh Khắc Yêu Thương 05' },
+    { id: 12, url: '/images_modal/12.webp', thumb: '/images/12.webp', caption: 'Khoảnh Khắc Yêu Thương 06' },
+    { id: 13, url: '/images_modal/13.webp', thumb: '/images/13.webp', caption: 'Khoảnh Khắc Yêu Thương 07' },
+    { id: 14, url: '/images_modal/14.webp', thumb: '/images/14.webp', caption: 'Khoảnh Khắc Yêu Thương 08' },
+    { id: 15, url: '/images_modal/15.webp', thumb: '/images/15.webp', caption: 'Cảm ơn bạn đã chung vui và chia sẻ niềm hạnh phúc cùng chúng mình!' }
+]
+
+const openLightbox = (photoIdOrIndex: number) => {
+    const foundIndex = weddingGalleryPhotos.findIndex(p => p.id === photoIdOrIndex)
+    if (foundIndex !== -1) {
+        lightboxInitialIndex.value = foundIndex
+    } else if (photoIdOrIndex >= 0 && photoIdOrIndex < weddingGalleryPhotos.length) {
+        lightboxInitialIndex.value = photoIdOrIndex
+    } else {
+        lightboxInitialIndex.value = 0
+    }
+    isLightboxOpen.value = true
+}
+
+const closeLightbox = () => {
+    isLightboxOpen.value = false
+}
 
 // Hộp mừng cưới (QR Modal)
 const showGiftModal = ref(false)
@@ -2787,6 +2786,64 @@ onUnmounted(() => {
         opacity: 1;
         transform: translate3d(0, 0, 0);
     }
+}
+
+/* Gallery Interactive styling */
+:deep(.gallery-clickable-box) {
+    cursor: pointer !important;
+}
+
+:deep(.gallery-clickable-box > .ladi-box) {
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, filter 0.32s ease !important;
+    position: relative !important;
+}
+
+:deep(.gallery-clickable-box:hover > .ladi-box) {
+    transform: scale(1.025) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3) !important;
+    filter: brightness(1.04) !important;
+    z-index: 5 !important;
+}
+
+/* Subtle magnifying glass badge on hover for Section 7 gallery items */
+:deep(#BOX42 > .ladi-box::after),
+:deep(#BOX43 > .ladi-box::after),
+:deep(#BOX44 > .ladi-box::after),
+:deep(#BOX45 > .ladi-box::after),
+:deep(#BOX46 > .ladi-box::after),
+:deep(#BOX47 > .ladi-box::after),
+:deep(#BOX48 > .ladi-box::after),
+:deep(#BOX49 > .ladi-box::after) {
+    content: "🔍 Xem ảnh HD";
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(18, 14, 10, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #f7ede0;
+    font-size: 11px;
+    font-family: 'Lora', Georgia, serif;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(194, 157, 89, 0.45);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+:deep(#BOX42:hover > .ladi-box::after),
+:deep(#BOX43:hover > .ladi-box::after),
+:deep(#BOX44:hover > .ladi-box::after),
+:deep(#BOX45:hover > .ladi-box::after),
+:deep(#BOX46:hover > .ladi-box::after),
+:deep(#BOX47:hover > .ladi-box::after),
+:deep(#BOX48:hover > .ladi-box::after),
+:deep(#BOX49:hover > .ladi-box::after) {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 @media (max-width: 380px) {
