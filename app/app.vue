@@ -292,24 +292,7 @@
                     </div>
                     <div data-action="true" id="GROUP80" class="ladi-element ladi-animation-hidden">
                         <div class="ladi-group">
-                            <div id="HEADLINE29" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition" v-html="currentSideConfig.event.venueTitle.replace(/\n/g, '<br>')"></p>
-                            </div>
-                            <div id="HEADLINE30" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">{{ currentSideConfig.event.venueAddress }}</p>
-                            </div><a :href="currentSideConfig.event.mapUrl" target="_blank" id="GROUP34"
-                                class="ladi-element ladi-animation-hidden" :data-replace-href="currentSideConfig.event.mapUrl">
-                                <div class="ladi-group">
-                                    <div id="IMAGE47" class="ladi-element">
-                                        <div class="ladi-image">
-                                            <div class="ladi-image-background"></div>
-                                        </div>
-                                    </div>
-                                    <div id="HEADLINE145" class="ladi-element">
-                                        <p class="ladi-headline">chỉ đường<br></p>
-                                    </div>
-                                </div>
-                            </a>
+
                             <div id="HEADLINE21" class="ladi-element ladi-animation-hidden">
                                 <p class="ladi-headline ladi-transition">{{ currentSideConfig.partyLabel }}<br></p>
                             </div>
@@ -328,57 +311,36 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="HEADLINE32" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">Tổ chức tại</p>
-                            </div>
-                            <div id="GROUP14" class="ladi-element">
-                                <div class="ladi-group">
-                                    <div id="HEADLINE33" class="ladi-element ladi-animation-hidden">
-                                        <p class="ladi-headline ladi-transition">{{ currentSideConfig.event.day }}</p>
-                                    </div>
-                                    <div id="GROUP15" class="ladi-element ladi-animation-hidden">
-                                        <div class="ladi-group">
-                                            <div id="LINE1" class="ladi-element">
-                                                <div class="ladi-line">
-                                                    <div class="ladi-line-container"></div>
-                                                </div>
-                                            </div>
-                                            <div id="HEADLINE34" class="ladi-element">
-                                                <p class="ladi-headline ladi-transition">{{
-                                                    currentSideConfig.event.month }}<br></p>
-                                            </div>
-                                            <div id="LINE2" class="ladi-element">
-                                                <div class="ladi-line">
-                                                    <div class="ladi-line-container"></div>
-                                                </div>
-                                            </div>
+                            <div class="ceremony-blocks">
+                                <div v-for="(side, idx) in [currentSideConfig, otherSideConfig]" :key="idx" class="ceremony-block ladi-element ladi-animation-hidden">
+                                    <p class="ceremony-block-title">{{ side.invitationTitle }}</p>
+                                    <p class="ceremony-time">{{ side.event.time }}</p>
+                                    <div class="ceremony-date-row">
+                                        <div class="ceremony-date-side">
+                                            <span class="ceremony-line"></span>
+                                            <span class="ceremony-month-year">{{ side.event.month }}</span>
+                                            <span class="ceremony-line"></span>
+                                        </div>
+                                        <div class="ceremony-day">{{ side.event.day }}</div>
+                                        <div class="ceremony-date-side">
+                                            <span class="ceremony-line"></span>
+                                            <span class="ceremony-month-year">{{ side.event.year }}</span>
+                                            <span class="ceremony-line"></span>
                                         </div>
                                     </div>
-                                    <div id="GROUP16" class="ladi-element ladi-animation-hidden">
-                                        <div class="ladi-group">
-                                            <div id="LINE3" class="ladi-element">
-                                                <div class="ladi-line">
-                                                    <div class="ladi-line-container"></div>
-                                                </div>
-                                            </div>
-                                            <div id="HEADLINE35" class="ladi-element">
-                                                <p class="ladi-headline ladi-transition">{{ currentSideConfig.event.year
-                                                }}<br></p>
-                                            </div>
-                                            <div id="LINE4" class="ladi-element">
-                                                <div class="ladi-line">
-                                                    <div class="ladi-line-container"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <p class="ceremony-lunar">{{ side.event.lunarDate }}</p>
+                                    <p class="ceremony-at">Tổ chức tại</p>
+                                    <p class="venue-title-text" v-html="side.event.venueTitle.replace(/\n/g, '<br>')"></p>
+                                    <p class="venue-address-text">{{ side.event.venueAddress }}</p>
+                                    <a :href="side.event.mapUrl" target="_blank" class="venue-map-link">
+                                        <span class="venue-map-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                            </svg>
+                                        </span>
+                                        <span class="venue-map-text">chỉ đường</span>
+                                    </a>
                                 </div>
-                            </div>
-                            <div id="HEADLINE36" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">{{ currentSideConfig.event.time }}</p>
-                            </div>
-                            <div id="HEADLINE37" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">{{ currentSideConfig.event.lunarDate }}<br></p>
                             </div>
                         </div>
                     </div>
@@ -428,67 +390,18 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="GROUP36" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-group">
-                                    <div id="HEADLINE38" class="ladi-element">
-                                        <p class="ladi-headline ladi-transition">{{ currentSideConfig.timelineTitle ||
-                                            'Lịch trình buổi tiệc' }}<br></p>
-                                    </div>
-                                    <div id="LINE10" class="ladi-element">
-                                        <div class="ladi-line">
-                                            <div class="ladi-line-container"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="IMAGE24" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-image">
-                                    <div class="ladi-image-background"></div>
-                                </div>
-                            </div>
-                            <div id="HEADLINE39" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">
-                                    <span class="timeline-time">{{ currentSideConfig.timeline[0]?.time }}</span>
-                                    <span class="timeline-title">{{ currentSideConfig.timeline[0]?.title }}</span>
-                                </p>
-                            </div>
-                            <div id="IMAGE25" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-image">
-                                    <div class="ladi-image-background"></div>
-                                </div>
-                            </div>
-                            <div id="HEADLINE40" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">
-                                    <span class="timeline-time">{{ currentSideConfig.timeline[1]?.time }}</span>
-                                    <span class="timeline-title">{{ currentSideConfig.timeline[1]?.title }}</span>
-                                </p>
-                            </div>
-                            <div id="IMAGE48" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-image">
-                                    <div class="ladi-image-background"></div>
-                                </div>
-                            </div>
-                            <div id="HEADLINE146" class="ladi-element ladi-animation-hidden">
-                                <p class="ladi-headline ladi-transition">
-                                    <span class="timeline-time">{{ currentSideConfig.timeline[2]?.time }}</span>
-                                    <span class="timeline-title">{{ currentSideConfig.timeline[2]?.title }}</span>
-                                </p>
-                            </div>
-                            <div id="LINE5" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-line">
-                                    <div class="ladi-line-container"></div>
-                                </div>
-                            </div>
-                            <div id="BOX50" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-box ladi-transition"></div>
-                            </div>
-                            <div id="BOX9" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-box ladi-transition"></div>
-                            </div>
-                            <div id="BOX10" class="ladi-element ladi-animation-hidden">
-                                <div class="ladi-box ladi-transition"></div>
-                            </div>
                         </div>
+                    </div>
+                    <div class="ladi-element ladi-animation-hidden section5-quote">
+                        <p class="section5-quote-title">Hạnh phúc trọn đời</p>
+                        <div class="section5-quote-divider">
+                            <span></span>
+                            <i>♦</i>
+                            <span></span>
+                        </div>
+                        <p class="section5-quote-text">
+                            Cảm ơn bạn đã đến, chứng kiến và gửi trọn yêu thương cho khởi đầu mới của chúng mình.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -589,21 +502,25 @@
                         <div class="ladi-group">
                             <div id="GROUP26" class="ladi-element">
                                 <div class="ladi-group">
-                                    <div id="IMAGE45" class="ladi-element">
-                                        <div class="ladi-image">
-                                            <div class="ladi-image-background"></div>
+                                    <div class="ladi-element ladi-animation-hidden bride-photo-anim">
+                                        <div id="IMAGE45" class="ladi-element">
+                                            <div class="ladi-image">
+                                                <div class="ladi-image-background"></div>
+                                            </div>
+                                        </div>
+                                        <div id="BOX32" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(6)">
+                                            <div class="ladi-box"></div>
                                         </div>
                                     </div>
-                                    <div id="BOX32" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(6)">
-                                        <div class="ladi-box"></div>
-                                    </div>
-                                    <div id="IMAGE46" class="ladi-element">
-                                        <div class="ladi-image">
-                                            <div class="ladi-image-background"></div>
+                                    <div class="ladi-element ladi-animation-hidden groom-photo-anim">
+                                        <div id="IMAGE46" class="ladi-element">
+                                            <div class="ladi-image">
+                                                <div class="ladi-image-background"></div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div id="BOX33" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(5)">
-                                        <div class="ladi-box"></div>
+                                        <div id="BOX33" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(5)">
+                                            <div class="ladi-box"></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -652,36 +569,66 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="BOX42" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(7)">
-                                <div class="ladi-box"></div>
-                            </div>
-                            <div id="BOX43" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(8)">
-                                <div class="ladi-box"></div>
-                            </div>
-                            <div id="BOX44" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(9)">
-                                <div class="ladi-box"></div>
-                            </div>
-                            <div id="BOX45" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(10)">
-                                <div class="ladi-box"></div>
-                            </div>
-                            <div id="GROUP68" class="ladi-element">
-                                <div class="ladi-group">
-                                    <div id="BOX46" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(11)">
-                                        <div class="ladi-box"></div>
+                            <div class="ladi-element ladi-animation-hidden album-carousel" @mouseenter="pauseAlbumAutoplay" @mouseleave="resumeAlbumAutoplay">
+                                <div class="album-stage" @touchstart.passive="onAlbumTouchStart" @touchend.passive="onAlbumTouchEnd">
+                                    <div class="album-track" :style="{ transform: `translateX(-${activeAlbumIndex * 100}%)` }">
+                                        <div
+                                            v-for="photo in albumPhotos"
+                                            :key="photo.id"
+                                            class="album-slide"
+                                            role="button"
+                                            tabindex="0"
+                                            title="Nhấn để xem ảnh Full HD"
+                                            @click="openLightbox(photo.id)"
+                                            @keydown.enter.prevent="openLightbox(photo.id)"
+                                        >
+                                            <img :src="photo.thumb || photo.url" :alt="photo.caption || 'Ảnh cưới'" class="album-main-img" loading="lazy" />
+                                        </div>
                                     </div>
-                                    <div id="BOX47" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(12)">
-                                        <div class="ladi-box"></div>
-                                    </div>
+                                    <button type="button" class="album-nav album-nav-prev" aria-label="Ảnh trước" @click.stop="prevAlbumSlide">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="15 18 9 12 15 6"></polyline>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="album-nav album-nav-next" aria-label="Ảnh tiếp theo" @click.stop="nextAlbumSlide">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg>
+                                    </button>
+                                    <div class="album-counter">{{ activeAlbumIndex + 1 }} / {{ albumPhotos.length }}</div>
+                                    <button type="button" class="album-zoom-badge" aria-label="Phóng to ảnh" @click.stop="openLightbox(albumPhotos[activeAlbumIndex]?.id ?? 6)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                            <line x1="11" y1="8" x2="11" y2="14"></line>
+                                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                                        </svg>
+                                    </button>
                                 </div>
-                            </div>
-                            <div id="GROUP67" class="ladi-element">
-                                <div class="ladi-group">
-                                    <div id="BOX48" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(13)">
-                                        <div class="ladi-box"></div>
+                                <div class="album-thumbs-wrap">
+                                    <button type="button" class="album-thumb-arrow album-thumb-prev" aria-label="Cuộn trái" @click="scrollAlbumThumbs(-1)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="15 18 9 12 15 6"></polyline>
+                                        </svg>
+                                    </button>
+                                    <div ref="albumThumbsRef" class="album-thumbs">
+                                        <button
+                                            v-for="(photo, idx) in albumPhotos"
+                                            :key="photo.id"
+                                            type="button"
+                                            class="album-thumb-btn"
+                                            :class="{ 'is-active': idx === activeAlbumIndex }"
+                                            :aria-label="`Chọn ảnh ${idx + 1}`"
+                                            @click="selectAlbumSlide(idx)"
+                                        >
+                                            <img :src="`/images_thumb/${photo.id}.webp`" :alt="photo.caption || ''" class="album-thumb-img" loading="lazy" />
+                                        </button>
                                     </div>
-                                    <div id="BOX49" class="ladi-element ladi-animation-hidden gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(14)">
-                                        <div class="ladi-box"></div>
-                                    </div>
+                                    <button type="button" class="album-thumb-arrow album-thumb-next" aria-label="Cuộn phải" @click="scrollAlbumThumbs(1)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -973,11 +920,11 @@ const weddingGalleryPhotos: LightboxPhoto[] = [
     { id: 15, url: '/images_modal/15.webp', thumb: '/images/15.webp', caption: 'Cảm ơn bạn đã chung vui và chia sẻ niềm hạnh phúc cùng chúng mình!' }
 ]
 
-const openLightbox = (photoIdOrIndex: number) => {
+const openLightbox = (photoIdOrIndex: string | number) => {
     const foundIndex = weddingGalleryPhotos.findIndex(p => p.id === photoIdOrIndex)
     if (foundIndex !== -1) {
         lightboxInitialIndex.value = foundIndex
-    } else if (photoIdOrIndex >= 0 && photoIdOrIndex < weddingGalleryPhotos.length) {
+    } else if (typeof photoIdOrIndex === 'number' && photoIdOrIndex >= 0 && photoIdOrIndex < weddingGalleryPhotos.length) {
         lightboxInitialIndex.value = photoIdOrIndex
     } else {
         lightboxInitialIndex.value = 0
@@ -987,6 +934,63 @@ const openLightbox = (photoIdOrIndex: number) => {
 
 const closeLightbox = () => {
     isLightboxOpen.value = false
+}
+
+// Album slide cho mục Khoảnh Khắc Yêu Thương
+const albumPhotos = computed(() => weddingGalleryPhotos.slice(5))
+const activeAlbumIndex = ref(0)
+const albumThumbsRef = ref<HTMLElement | null>(null)
+let albumAutoplayTimer: ReturnType<typeof setInterval> | null = null
+let albumAutoplayPaused = false
+let albumTouchStartX = 0
+
+const centerActiveThumb = (idx: number) => {
+    nextTick(() => {
+        const container = albumThumbsRef.value
+        if (!container) return
+        const activeBtn = container.children[idx] as HTMLElement | undefined
+        if (!activeBtn) return
+        const targetLeft = activeBtn.offsetLeft - (container.clientWidth - activeBtn.clientWidth) / 2
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+    })
+}
+
+const selectAlbumSlide = (idx: number) => {
+    const total = albumPhotos.value.length
+    if (!total) return
+    activeAlbumIndex.value = ((idx % total) + total) % total
+    centerActiveThumb(activeAlbumIndex.value)
+}
+
+const prevAlbumSlide = () => selectAlbumSlide(activeAlbumIndex.value - 1)
+const nextAlbumSlide = () => selectAlbumSlide(activeAlbumIndex.value + 1)
+
+const scrollAlbumThumbs = (direction: -1 | 1) => {
+    const container = albumThumbsRef.value
+    if (!container) return
+    container.scrollBy({ left: direction * 220, behavior: 'smooth' })
+}
+
+const onAlbumTouchStart = (e: TouchEvent) => {
+    albumTouchStartX = e.changedTouches[0]?.clientX ?? 0
+    albumAutoplayPaused = true
+}
+
+const onAlbumTouchEnd = (e: TouchEvent) => {
+    const deltaX = (e.changedTouches[0]?.clientX ?? 0) - albumTouchStartX
+    if (Math.abs(deltaX) > 40) {
+        if (deltaX < 0) nextAlbumSlide()
+        else prevAlbumSlide()
+    }
+    albumAutoplayPaused = false
+}
+
+const pauseAlbumAutoplay = () => {
+    albumAutoplayPaused = true
+}
+
+const resumeAlbumAutoplay = () => {
+    albumAutoplayPaused = false
 }
 
 // Hộp mừng cưới (QR Modal)
@@ -1011,6 +1015,7 @@ const currentSide = computed<WeddingSide>(() => {
 })
 
 const currentSideConfig = computed(() => weddingSides[currentSide.value])
+const otherSideConfig = computed(() => weddingSides[currentSide.value === 'trai' ? 'gai' : 'trai'])
 const sharedConfig = weddingShared
 
 const switchSide = (side: WeddingSide) => {
@@ -1645,9 +1650,17 @@ onMounted(() => {
     initScrollAnimations()
     initPopupsAndActions()
     fetchWishes()
+    albumAutoplayTimer = setInterval(() => {
+        if (!albumAutoplayPaused && !isLightboxOpen.value) {
+            nextAlbumSlide()
+        }
+    }, 4500)
 })
 
 onUnmounted(() => {
+    if (albumAutoplayTimer) {
+        clearInterval(albumAutoplayTimer)
+    }
     if (audio) {
         audio.pause()
         audio = null
@@ -1836,7 +1849,7 @@ onUnmounted(() => {
 
 :deep(#IMAGE15) {
     top: 96.8px !important;
-    left: 284.828px !important;
+    left: 312.828px !important;
     width: 72.3364px !important;
     height: 64.8274px !important;
     z-index: 30 !important;
@@ -1954,38 +1967,75 @@ onUnmounted(() => {
     width: 356px !important;
 }
 
-:deep(#GROUP36) {
-    top: 15px !important;
-    left: 12px !important;
-    width: 380px !important;
-    height: 48px !important;
-    z-index: 5 !important;
+.section5-quote {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 420px;
+    padding: 56px 28px 28px;
+    box-sizing: border-box;
+    text-align: center;
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(to top, rgba(28, 24, 20, 0.72) 0%, rgba(28, 24, 20, 0.36) 58%, rgba(28, 24, 20, 0) 100%);
 }
 
-:deep(#HEADLINE38) {
-    width: 330px !important;
-    left: 48px !important;
-    top: 0px !important;
+.section5-quote.ladi-animation {
+    animation: section5QuoteIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-:deep(#HEADLINE38 > .ladi-headline) {
-    font-family: 'VVZOSGhVGFMSdGY', 'Great Vibes', 'Playball', 'Lora', cursive, serif !important;
-    font-size: 34px !important;
-    line-height: 1.25 !important;
-    color: #ffffff !important;
-    text-align: left !important;
-    font-style: italic !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+.section5-quote-title {
+    font-family: 'VVZOSGhVGFMSdGY', 'Great Vibes', 'Playball', 'Lora', cursive, serif;
+    font-size: 34px;
+    line-height: 1.2;
+    color: #ffffff;
+    font-style: italic;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.55);
+    margin: 0;
 }
 
-:deep(#LINE10) {
-    top: 22px !important;
-    left: 0px !important;
-    width: 42px !important;
+.section5-quote-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px auto 8px;
+    width: 160px;
 }
 
-:deep(#LINE10 > .ladi-line > .ladi-line-container) {
-    border-top: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+.section5-quote-divider span {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.section5-quote-divider i {
+    font-style: normal;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.section5-quote-text {
+    font-family: 'TESQSSRUdVTEFSLlRURg', 'Lora', serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.6);
+    margin: 0 auto;
+    max-width: 340px;
+}
+
+@keyframes section5QuoteIn {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Khối Màu sắc trang phục & Palette: Cân đối khoảng cách phía dưới */
@@ -2427,41 +2477,10 @@ onUnmounted(() => {
     transform: translateY(-2px) !important;
 }
 
-/* Đôn toàn bộ các khung ảnh trong SECTION7 lên sau khi bỏ text giới thiệu và căn tâm đối xứng */
-:deep(#BOX42) {
-    top: 96px !important;
-    left: 20.5px !important;
-}
-
-:deep(#BOX43) {
-    top: 364px !important;
-    left: 20.5px !important;
-}
-
-:deep(#BOX44) {
-    top: 364px !important;
-    left: 255.5px !important;
-}
-
-:deep(#BOX45) {
-    top: 561px !important;
-    left: 255.5px !important;
-}
-
-:deep(#GROUP68) {
-    top: 760px !important;
-    left: 20.5px !important;
-}
-
-:deep(#GROUP67) {
-    top: 1016px !important;
-    left: 20.5px !important;
-}
-
 :deep(#SECTION7),
 :deep(#SECTION7 #GROUP75),
 :deep(#SECTION7 #BOX14) {
-    height: 1327px !important;
+    height: 740px !important;
 }
 
 /* ========================================================
