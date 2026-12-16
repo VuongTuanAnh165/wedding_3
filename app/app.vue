@@ -329,6 +329,13 @@
                                         </div>
                                     </div>
                                     <p class="ceremony-lunar">{{ side.event.lunarDate }}</p>
+                                    <div class="intimate-party-inline">
+                                        <p class="intimate-party-title">{{ side.intimateParty.title }}</p>
+                                        <p class="intimate-party-time">
+                                            {{ side.intimateParty.time }} · {{ side.intimateParty.day }}.01.2027
+                                        </p>
+                                        <p class="intimate-party-lunar">{{ side.intimateParty.lunarDate }}</p>
+                                    </div>
                                     <p class="ceremony-at">Tổ chức tại</p>
                                     <p class="venue-title-text" v-html="side.event.venueTitle.replace(/\n/g, '<br>')"></p>
                                     <p class="venue-address-text">{{ side.event.venueAddress }}</p>
@@ -596,7 +603,7 @@
                                         </svg>
                                     </button>
                                     <div class="album-counter">{{ activeAlbumIndex + 1 }} / {{ albumPhotos.length }}</div>
-                                    <button type="button" class="album-zoom-badge" aria-label="Phóng to ảnh" @click.stop="openLightbox(albumPhotos[activeAlbumIndex]?.id ?? 6)">
+                                    <button type="button" class="album-zoom-badge" aria-label="Phóng to ảnh" @click.stop="openLightbox(albumPhotos[activeAlbumIndex]?.id ?? 7)">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <circle cx="11" cy="11" r="8"></circle>
                                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -844,7 +851,7 @@
             <div id="SECTION9" class="ladi-section">
                 <div class="ladi-section-background"></div>
                 <div class="ladi-container">
-                    <div id="BOX22" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(15)">
+                    <div id="BOX22" class="ladi-element gallery-clickable-box" role="button" tabindex="0" title="Nhấn để xem ảnh Full HD" @click="openLightbox(17)">
                         <div class="ladi-box ladi-transition"></div>
                     </div>
                     <div id="BOX51" class="ladi-element">
@@ -917,7 +924,9 @@ const weddingGalleryPhotos: LightboxPhoto[] = [
     { id: 12, url: '/images_modal/12.webp', thumb: '/images/12.webp', caption: 'Khoảnh Khắc Yêu Thương 06' },
     { id: 13, url: '/images_modal/13.webp', thumb: '/images/13.webp', caption: 'Khoảnh Khắc Yêu Thương 07' },
     { id: 14, url: '/images_modal/14.webp', thumb: '/images/14.webp', caption: 'Khoảnh Khắc Yêu Thương 08' },
-    { id: 15, url: '/images_modal/15.webp', thumb: '/images/15.webp', caption: 'Cảm ơn bạn đã chung vui và chia sẻ niềm hạnh phúc cùng chúng mình!' }
+    { id: 15, url: '/images_modal/15.webp', thumb: '/images/15.webp', caption: 'Khoảnh Khắc Yêu Thương 09' },
+    { id: 16, url: '/images_modal/16.webp', thumb: '/images/16.webp', caption: 'Khoảnh Khắc Yêu Thương 10' },
+    { id: 17, url: '/images_modal/17.webp', thumb: '/images/17.webp', caption: 'Cảm ơn bạn đã chung vui và chia sẻ niềm hạnh phúc cùng chúng mình!' }
 ]
 
 const openLightbox = (photoIdOrIndex: string | number) => {
@@ -936,8 +945,9 @@ const closeLightbox = () => {
     isLightboxOpen.value = false
 }
 
-// Album slide cho mục Khoảnh Khắc Yêu Thương
-const albumPhotos = computed(() => weddingGalleryPhotos.slice(5))
+// Album slide cho mục Khoảnh Khắc Yêu Thương (loại trừ ảnh QR và các ảnh 1..6, 17 đã hiển thị ở các section khác)
+const displayedElsewhereIds = new Set<string | number>([1, 2, 3, 4, 5, 6, 17])
+const albumPhotos = computed(() => weddingGalleryPhotos.filter(p => !displayedElsewhereIds.has(p.id)))
 const activeAlbumIndex = ref(0)
 const albumThumbsRef = ref<HTMLElement | null>(null)
 let albumAutoplayTimer: ReturnType<typeof setInterval> | null = null
@@ -1073,17 +1083,16 @@ const calendarDays2027 = [
     { day: 31, top: 224, left: 336 }
 ]
 
-// Ngày cưới cần khoanh: Nhà gái -> 16, Nhà trai -> 17
+// Ngày cưới cần khoanh: cả Lễ Thành Hôn (Nhà trai) và Lễ Vu Quy (Nhà gái) đều vào Chủ Nhật 17/01/2027
 const highlightedWeddingDay = computed(() => {
-    return currentSide.value === 'gai' ? 16 : 17
+    return Number(currentSideConfig.value.event.day) || 17
 })
 
-// Tọa độ định vị trái tim (#IMAGE33) quanh đúng ngày cưới theo từng bên:
-// - Cột 5 (SAT): tâm 308px -> left = 308 - 23 = 285px
+// Tọa độ định vị trái tim (#IMAGE33) quanh đúng ngày cưới 17/01/2027 (Cột 6 SUN):
 // - Cột 6 (SUN): tâm 364px -> left = 364 - 23 = 341px
 // - Hàng 3: top ngày cưới 136px, tâm số 149px -> top tim = 130px
 const heartStyle = computed(() => {
-    if (currentSide.value === 'gai') {
+    if (highlightedWeddingDay.value === 16) {
         return {
             top: '130px',
             left: '285px'
@@ -2731,7 +2740,7 @@ onUnmounted(() => {
 }
 
 :deep(#BOX22 > .ladi-box) {
-    background-image: url("/images/15.webp") !important;
+    background-image: url("/images/17.webp") !important;
     background-size: cover !important;
     background-position: center -48px !important;
     background-repeat: no-repeat !important;

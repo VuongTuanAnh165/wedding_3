@@ -25,6 +25,17 @@ export interface SwatchColor {
   hex: string
 }
 
+export interface IntimatePartyInfo {
+  title: string
+  time: string
+  day: string
+  month: string
+  year: string
+  lunarDate: string
+  venueTitle: string
+  venueAddress: string
+}
+
 export interface SideSpecificConfig {
   sideName: string
   invitationTitle: string
@@ -54,6 +65,7 @@ export interface SideSpecificConfig {
     venueAddress: string
     mapUrl: string
   }
+  intimateParty: IntimatePartyInfo
   banking: BankAccount
   meta: {
     title: string
@@ -151,16 +163,26 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
       { time: '11:30', title: 'KHAI TIỆC' }
     ],
     event: {
-      date: '2027-01-17T10:30:00+07:00',
+      date: '2027-01-17T10:45:00+07:00',
       day: '17',
       month: 'tháng 01',
       year: 'năm 2027',
-      time: '10:30, CHỦ NHẬT',
+      time: '10:45, CHỦ NHẬT',
       formattedDate: 'Chủ Nhật, ngày 17 tháng 01 năm 2027',
       lunarDate: '(10 THÁNG 12 NĂM BÍNH NGỌ)',
-      venueTitle: 'TỔ CHỨC TẠI TƯ GIA NHÀ TRAI',
-      venueAddress: 'Thôn Miếu Lãng, xã Nam Sách, TP Hải Phòng',
+      venueTitle: 'TẠI TƯ GIA NHÀ TRAI',
+      venueAddress: 'Thôn Miếu Lãng, Xã Nam Sách, TP. Hải Phòng',
       mapUrl: 'https://maps.app.goo.gl/q8dWGYjqP6bi4o3Y8'
+    },
+    intimateParty: {
+      title: 'Bữa cơm thân mật',
+      time: '17:15, THỨ BẢY',
+      day: '16',
+      month: 'tháng 01',
+      year: 'năm 2027',
+      lunarDate: '(Tức ngày 09 tháng 12 năm Bính Ngọ)',
+      venueTitle: 'TẠI TƯ GIA NHÀ TRAI',
+      venueAddress: 'Thôn Miếu Lãng, Xã Nam Sách, TP. Hải Phòng'
     },
     banking: {
       title: 'Chú rể',
@@ -189,7 +211,7 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
     heroNames: 'Trang&nbsp; &amp;Lâm',
     firstPersonName: 'Quỳnh Trang',
     secondPersonName: 'Tùng Lâm',
-    saveTheDateText: '16.01.2027',
+    saveTheDateText: '17.01.2027',
     firstFamily: {
       title: 'NHÀ GÁI',
       father: 'Ông Vũ Văn Kiên',
@@ -207,16 +229,26 @@ export const weddingSides: Record<WeddingSide, SideSpecificConfig> = {
       { time: '16:00', title: 'KHAI TIỆC' }
     ],
     event: {
-      date: '2027-01-16T16:00:00+07:00',
+      date: '2027-01-17T09:30:00+07:00',
+      day: '17',
+      month: 'tháng 01',
+      year: 'năm 2027',
+      time: '09:30, CHỦ NHẬT',
+      formattedDate: 'Chủ Nhật, ngày 17 tháng 01 năm 2027',
+      lunarDate: '(10 THÁNG 12 NĂM BÍNH NGỌ)',
+      venueTitle: 'TẠI TƯ GIA NHÀ GÁI',
+      venueAddress: 'Thôn Bắc Phú, Xã An Phú, TP. Hải Phòng',
+      mapUrl: 'https://maps.app.goo.gl/Qahnw1c8b7P5GqDm8'
+    },
+    intimateParty: {
+      title: 'Bữa cơm thân mật',
+      time: '16:30, THỨ BẢY',
       day: '16',
       month: 'tháng 01',
       year: 'năm 2027',
-      time: '16:00, THỨ BẢY',
-      formattedDate: 'Thứ Bảy, ngày 16 tháng 01 năm 2027',
-      lunarDate: '(09 THÁNG 12 NĂM BÍNH NGỌ)',
-      venueTitle: 'TỔ CHỨC TẠI TƯ GIA NHÀ GÁI',
-      venueAddress: 'Thôn Bắc Phú, Xã An Phú, TP Hải Phòng',
-      mapUrl: 'https://maps.app.goo.gl/Qahnw1c8b7P5GqDm8'
+      lunarDate: '(Tức ngày 09 tháng 12 năm Bính Ngọ)',
+      venueTitle: 'TẠI TƯ GIA NHÀ GÁI',
+      venueAddress: 'Thôn Bắc Phú, Xã An Phú, TP. Hải Phòng'
     },
     banking: {
       title: 'Cô dâu',
