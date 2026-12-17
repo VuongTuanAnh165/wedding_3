@@ -312,34 +312,34 @@
                                 </div>
                             </div>
                             <div class="ceremony-blocks">
-                                <div v-for="(side, idx) in [currentSideConfig, otherSideConfig]" :key="idx" class="ceremony-block ladi-element ladi-animation-hidden">
-                                    <p class="ceremony-block-title">{{ side.invitationTitle }}</p>
-                                    <p class="ceremony-time">{{ side.event.time }}</p>
+                                <div class="ceremony-block ladi-element ladi-animation-hidden">
+                                    <p class="ceremony-block-title">{{ currentSideConfig.invitationTitle }}</p>
+                                    <p class="ceremony-time">{{ currentSideConfig.event.time }}</p>
                                     <div class="ceremony-date-row">
                                         <div class="ceremony-date-side">
                                             <span class="ceremony-line"></span>
-                                            <span class="ceremony-month-year">{{ side.event.month }}</span>
+                                            <span class="ceremony-month-year">{{ currentSideConfig.event.month }}</span>
                                             <span class="ceremony-line"></span>
                                         </div>
-                                        <div class="ceremony-day">{{ side.event.day }}</div>
+                                        <div class="ceremony-day">{{ currentSideConfig.event.day }}</div>
                                         <div class="ceremony-date-side">
                                             <span class="ceremony-line"></span>
-                                            <span class="ceremony-month-year">{{ side.event.year }}</span>
+                                            <span class="ceremony-month-year">{{ currentSideConfig.event.year }}</span>
                                             <span class="ceremony-line"></span>
                                         </div>
                                     </div>
-                                    <p class="ceremony-lunar">{{ side.event.lunarDate }}</p>
+                                    <p class="ceremony-lunar">{{ currentSideConfig.event.lunarDate }}</p>
                                     <div class="intimate-party-inline">
-                                        <p class="intimate-party-title">{{ side.intimateParty.title }}</p>
+                                        <p class="intimate-party-title">{{ currentSideConfig.intimateParty.title }}</p>
                                         <p class="intimate-party-time">
-                                            {{ side.intimateParty.time }} · {{ side.intimateParty.day }}.01.2027
+                                            {{ currentSideConfig.intimateParty.time }} · {{ currentSideConfig.intimateParty.day }}.01.2027
                                         </p>
-                                        <p class="intimate-party-lunar">{{ side.intimateParty.lunarDate }}</p>
+                                        <p class="intimate-party-lunar">{{ currentSideConfig.intimateParty.lunarDate }}</p>
                                     </div>
                                     <p class="ceremony-at">Tổ chức tại</p>
-                                    <p class="venue-title-text" v-html="side.event.venueTitle.replace(/\n/g, '<br>')"></p>
-                                    <p class="venue-address-text">{{ side.event.venueAddress }}</p>
-                                    <a :href="side.event.mapUrl" target="_blank" class="venue-map-link">
+                                    <p class="venue-title-text" v-html="currentSideConfig.event.venueTitle.replace(/\n/g, '<br>')"></p>
+                                    <p class="venue-address-text">{{ currentSideConfig.event.venueAddress }}</p>
+                                    <a :href="currentSideConfig.event.mapUrl" target="_blank" class="venue-map-link">
                                         <span class="venue-map-icon">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
@@ -945,8 +945,8 @@ const closeLightbox = () => {
     isLightboxOpen.value = false
 }
 
-// Album slide cho mục Khoảnh Khắc Yêu Thương (loại trừ ảnh QR và các ảnh 1..6, 17 đã hiển thị ở các section khác)
-const displayedElsewhereIds = new Set<string | number>([1, 2, 3, 4, 5, 6, 17])
+// Album slide cho mục Khoảnh Khắc Yêu Thương (loại trừ ảnh QR và các ảnh 1..6, 14, 17)
+const displayedElsewhereIds = new Set<string | number>([1, 2, 3, 4, 5, 6, 14, 17])
 const albumPhotos = computed(() => weddingGalleryPhotos.filter(p => !displayedElsewhereIds.has(p.id)))
 const activeAlbumIndex = ref(0)
 const albumThumbsRef = ref<HTMLElement | null>(null)
@@ -1025,7 +1025,6 @@ const currentSide = computed<WeddingSide>(() => {
 })
 
 const currentSideConfig = computed(() => weddingSides[currentSide.value])
-const otherSideConfig = computed(() => weddingSides[currentSide.value === 'trai' ? 'gai' : 'trai'])
 const sharedConfig = weddingShared
 
 const switchSide = (side: WeddingSide) => {
